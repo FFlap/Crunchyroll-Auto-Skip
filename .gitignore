@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+
+# Build output
+.output
+.wxt
+stats.html
+
+# Test output
+coverage
+e2e/*.png
+
+# E2E browser profile and credentials
+.e2e-profile
+.env
+.env.*
+
+# OS and editor noise
+.DS_Store
+*.log

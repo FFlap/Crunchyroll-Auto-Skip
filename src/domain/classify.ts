@@ -1,0 +1,68 @@
+import type { SegmentKind } from './types';
+
+const NORMALISE = /[\s_\-.]+/g;
+const CAMEL_BOUNDARY = /([a-z0-9])([A-Z])/g;
+
+export function normaliseLabel(raw: string | null | undefined): string {
+  if (!raw) return '';
+  return raw
+    .replace(CAMEL_BOUNDARY, '$1 $2')
+    .toLowerCase()
+    .replace(NORMALISE, ' ')
+    .trim();
+}
+
+const DENY = [
+  /\bads?\b|advert|commercial/,
+  /next episode/,
+  /skip to/,
+  /\bsign in\b|\blog ?in\b|subscribe|premium|upgrade|maturity|continue watching/,
+];
+
+const PATTERNS: ReadonlyArray<readonly [SegmentKind, RegExp]> = [
+  ['recap', /\brecap\b|previously on|\bpreviously\b|\bresumen\b/],
+  ['intro', /\bintro(duction)?\b|\bopening\b|\bop\b|\ba?bertura\b/],
+  ['outro', /\boutro\b|\bending\b|\bed\b|\bcredits\b|\bcreditos\b|\bcréditos\b/],
+];
+
+const SKIP_VERB = /\bskip\b|\bsaltar\b|\bpular\b|\bpasser\b|\büberspringen\b|überspringen|スキップ/;
+
+export function classifyLabel(raw: string | null | undefined): SegmentKind | null {
+  const label = normaliseLabel(raw);
+  if (!label || label.length > 60) return null;
+  if (DENY.some((deny) => deny.test(label))) return null;
+  if (!SKIP_VERB.test(label)) return null;
+
+  for (const [kind, pattern] of PATTERNS) {
+    if (pattern.test(label)) return kind;
+  }
+  return null;
+}
+
+/** Falls back to class and test-id tokens when the accessible label is empty. */
+export function classifyTokens(tokens: readonly (string | null | undefined)[]): SegmentKind | null {
+  const joined = normaliseLabel(tokens.filter(Boolean).join(' '));
+  if (!joined) return null;
+  if (!/\bskip\b/.test(joined)) return null;
+  if (/\bads?\b|advert/.test(joined)) return null;
+  if (/next episode/.test(joined)) return null;
+
+  for (const [kind, pattern] of PATTERNS) {
+    if (pattern.test(joined)) return kind;
+  }
+  return null;
+}
+
+export function isSegmentEnabled(
+  kind: SegmentKind,
+  settings: { skipRecap: boolean; skipIntro: boolean; skipOutro: boolean },
+): boolean {
+  switch (kind) {
+    case 'recap':
+      return settings.skipRecap;
+    case 'intro':
+      return settings.skipIntro;
+    case 'outro':
+      return settings.skipOutro;
+  }
+}

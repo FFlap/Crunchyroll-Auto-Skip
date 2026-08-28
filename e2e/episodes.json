@@ -1,0 +1,4457 @@
+[
+  {
+    "id": "G2XU0K15K",
+    "number": 1,
+    "title": "I'm Luffy! The Man Who's Gonna Be King of the Pirates!",
+    "slug": "im-luffy-the-man-whos-gonna-be-king-of-the-pirates",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "G8WUNXV2Z",
+    "number": 2,
+    "title": "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!",
+    "slug": "enter-the-great-swordsman-pirate-hunter-roronoa-zoro",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GZ7UVK3P4",
+    "number": 3,
+    "title": "Morgan versus Luffy! Who's the Mysterious Pretty Girl?",
+    "slug": "morgan-versus-luffy-whos-the-mysterious-pretty-girl",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GQJUGJ0EV",
+    "number": 4,
+    "title": "Luffy's Past! Enter Red-Haired Shanks!",
+    "slug": "luffys-past-enter-red-haired-shanks",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "GWDU8XMP2",
+    "number": 5,
+    "title": "A Terrifying Mysterious Power! Captain Buggy, the Clown Pirate!",
+    "slug": "a-terrifying-mysterious-power-captain-buggy-the-clown-pirate",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G0DUNPW0W",
+    "number": 6,
+    "title": "Desperate Situation! Beast Tamer Mohji Vs. Luffy!",
+    "slug": "desperate-situation-beast-tamer-mohji-vs-luffy",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G7PU4E2V4",
+    "number": 7,
+    "title": "Epic Showdown! Swordsman Zoro Vs. Acrobat Cabaji!",
+    "slug": "epic-showdown-swordsman-zoro-vs-acrobat-cabaji",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G4VUQ90X4",
+    "number": 8,
+    "title": "Who Is the Victor? Devil Fruit Power Showdown!",
+    "slug": "who-is-the-victor-devil-fruit-power-showdown",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GJWU237X4",
+    "number": 9,
+    "title": "The Honorable Liar? Captain Usopp!",
+    "slug": "the-honorable-liar-captain-usopp",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GK9U3J248",
+    "number": 10,
+    "title": "The Weirdest Guy Ever! Jango the Hypnotist!",
+    "slug": "the-weirdest-guy-ever-jango-the-hypnotist",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GVWU0EXZJ",
+    "number": 11,
+    "title": "Expose the Plot! Pirate Butler, Captain Kuro!",
+    "slug": "expose-the-plot-pirate-butler-captain-kuro",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GPWUK7J54",
+    "number": 12,
+    "title": "Clash With the Black Cat Pirates! the Great Battle On the Slope!",
+    "slug": "clash-with-the-black-cat-pirates-the-great-battle-on-the-slope",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "G8WUNXVWZ",
+    "number": 13,
+    "title": "The Terrifying Duo! Meowban Brothers Vs. Zoro!",
+    "slug": "the-terrifying-duo-meowban-brothers-vs-zoro",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GD9UVKZW8",
+    "number": 14,
+    "title": "Luffy Back in Action! Miss Kaya's Desperate Resistance!",
+    "slug": "luffy-back-in-action-miss-kayas-desperate-resistance",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G50UZPN4V",
+    "number": 15,
+    "title": "Beat Kuro! Usopp the Man's Tearful Resolve!",
+    "slug": "beat-kuro-usopp-the-mans-tearful-resolve",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1448
+      }
+    }
+  },
+  {
+    "id": "GG1U2950W",
+    "number": 16,
+    "title": "Protect Kaya! The Usopp Pirates' Great Efforts!",
+    "slug": "protect-kaya-the-usopp-pirates-great-efforts",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GEVUZM3KQ",
+    "number": 17,
+    "title": "Anger Explosion! Kuro Vs. Luffy! How It Ends!",
+    "slug": "anger-explosion-kuro-vs-luffy-how-it-ends",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "G9DUEJN79",
+    "number": 18,
+    "title": "You're the Weird Creature! Gaimon and His Strange Friends!",
+    "slug": "youre-the-weird-creature-gaimon-and-his-strange-friends",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G4VUQ90Z4",
+    "number": 19,
+    "title": "The Three-Sword Style's Past! Zoro and Kuina's Vow!",
+    "slug": "the-three-sword-styles-past-zoro-and-kuinas-vow",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GJWU23784",
+    "number": 20,
+    "title": "Famous Cook! Sanji of the Sea Restaurant!",
+    "slug": "famous-cook-sanji-of-the-sea-restaurant",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "GK9U3J2Q8",
+    "number": 21,
+    "title": "Unwelcome Customer! Sanji's Food and Ghin's Debt!",
+    "slug": "unwelcome-customer-sanjis-food-and-ghins-debt",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1478
+      }
+    }
+  },
+  {
+    "id": "GWDU8XMGG",
+    "number": 22,
+    "title": "The Strongest Pirate Fleet! Commodore Don Krieg!",
+    "slug": "the-strongest-pirate-fleet-commodore-don-krieg",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "G0DUNPW41",
+    "number": 23,
+    "title": "Protect Baratie! the Great Pirate, Red Foot Zeff!",
+    "slug": "protect-baratie-the-great-pirate-red-foot-zeff",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "G7PU4E20Q",
+    "number": 24,
+    "title": "Hawk-Eye Mihawk! the Great Swordsman Zoro Falls at Sea!",
+    "slug": "hawk-eye-mihawk-the-great-swordsman-zoro-falls-at-sea",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GX9UQXM9Z",
+    "number": 25,
+    "title": "The Deadly Foot Technique Bursts Forth! Sanji Vs. the Invincible Pearl!",
+    "slug": "the-deadly-foot-technique-bursts-forth-sanji-vs-the-invincible-pearl",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G14U4DJ21",
+    "number": 26,
+    "title": "Zeff and Sanji's Dream! the Illusory All Blue!",
+    "slug": "zeff-and-sanjis-dream-the-illusory-all-blue",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "GN7UDEKPX",
+    "number": 27,
+    "title": "Cool-headed, Cold-hearted Demon! Pirate Fleet Chief Commander Ghin!",
+    "slug": "cool-headed-cold-hearted-demon-pirate-fleet-chief-commander-ghin",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GMKUX2M83",
+    "number": 28,
+    "title": "I Won't Die! Fierce Battle, Luffy Vs. Krieg!",
+    "slug": "i-wont-die-fierce-battle-luffy-vs-krieg",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "G31UX1E0V",
+    "number": 29,
+    "title": "The Conclusion of the Deadly Battle! a Spear of Blind Determination!",
+    "slug": "the-conclusion-of-the-deadly-battle-a-spear-of-blind-determination",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G2XU0K18P",
+    "number": 30,
+    "title": "Set Sail! the Seafaring Cook Sets Off With Luffy!",
+    "slug": "set-sail-the-seafaring-cook-sets-off-with-luffy",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "GZ7UVK30N",
+    "number": 31,
+    "title": "The Worst Man in the Eastern Seas! Fishman Pirate Arlong!",
+    "slug": "the-worst-man-in-the-eastern-seas-fishman-pirate-arlong",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GQJUGJ0PE",
+    "number": 32,
+    "title": "Witch of Cocoyashi Village! Arlong's Female Leader!",
+    "slug": "witch-of-cocoyashi-village-arlongs-female-leader",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GWDU8XM5G",
+    "number": 33,
+    "title": "Usopp Dead?! When Is Luffy Going to Make Landfall?!",
+    "slug": "usopp-dead-when-is-luffy-going-to-make-landfall",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G0DUNPW51",
+    "number": 34,
+    "title": "Everyone's Gathered! Usopp Speaks the Truth About Nami!",
+    "slug": "everyones-gathered-usopp-speaks-the-truth-about-nami",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G7PU4E2XQ",
+    "number": 35,
+    "title": "Untold Past! Female Warrior Bellemere!",
+    "slug": "untold-past-female-warrior-bellemere",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GX9UQXMPZ",
+    "number": 36,
+    "title": "Survive! Mother Bellemere and Nami's Bond!",
+    "slug": "survive-mother-bellemere-and-namis-bond",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "G14U4DJW1",
+    "number": 37,
+    "title": "Luffy Rises! Result of the Broken Promise!",
+    "slug": "luffy-rises-result-of-the-broken-promise",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1376,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GN7UDEK9X",
+    "number": 38,
+    "title": "Luffy in Big Trouble! Fishmen Vs. the Luffy Pirates!",
+    "slug": "luffy-in-big-trouble-fishmen-vs-the-luffy-pirates",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GMKUX2M73",
+    "number": 39,
+    "title": "Luffy Submerged! Zoro Vs. Hatchan the Octopus!",
+    "slug": "luffy-submerged-zoro-vs-hatchan-the-octopus",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1376,
+        "end": 1418
+      }
+    }
+  },
+  {
+    "id": "G31UX1EDV",
+    "number": 40,
+    "title": "Proud Warriors! Sanji and Usopp's Fierce Battles!",
+    "slug": "proud-warriors-sanji-and-usopps-fierce-battles",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "G2XU0K1WP",
+    "number": 41,
+    "title": "Luffy at Full Power! Nami's Determination and the Straw Hat!",
+    "slug": "luffy-at-full-power-namis-determination-and-the-straw-hat",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GZ7UVK38N",
+    "number": 42,
+    "title": "Explosion! Fishman Arlong's Fierce Assault from the Sea!",
+    "slug": "explosion-fishman-arlongs-fierce-assault-from-the-sea",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GQJUGJ01E",
+    "number": 43,
+    "title": "End of the Fishman Empire! Nami's My Friend!",
+    "slug": "end-of-the-fishman-empire-namis-my-friend",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1376,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GWDU8XMWG",
+    "number": 44,
+    "title": "Setting Out With a Smile! Farewell, Hometown Cocoyashi Village!",
+    "slug": "setting-out-with-a-smile-farewell-hometown-cocoyashi-village",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "G0DUNPW11",
+    "number": 45,
+    "title": "Bounty! Straw Hat Luffy Becomes Known to the World!",
+    "slug": "bounty-straw-hat-luffy-becomes-known-to-the-world",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GEVUZM32M",
+    "number": 46,
+    "title": "Chase Straw Hat! Little Buggy's Big Adventure!",
+    "slug": "chase-straw-hat-little-buggys-big-adventure",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "G9DUEJNQ3",
+    "number": 47,
+    "title": "The Wait Is Over! the Return of Captain Buggy!",
+    "slug": "the-wait-is-over-the-return-of-captain-buggy",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 109
+      },
+      "credits": {
+        "start": 1376,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G14U4DJ01",
+    "number": 48,
+    "title": "The Town of the Beginning and the End! Landfall at Logue Town!",
+    "slug": "the-town-of-the-beginning-and-the-end-landfall-at-logue-town",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1475,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "GN7UDEKEX",
+    "number": 49,
+    "title": "Kitetsu III and Yubashiri! Zoro's New Swords and the Woman Sergeant Major!",
+    "slug": "kitetsu-iii-and-yubashiri-zoros-new-swords-and-the-woman-sergeant-major",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 678,
+        "end": 693
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GK9U3J2J2",
+    "number": 50,
+    "title": "Usopp Vs. Daddy the Parent! Showdown at High!",
+    "slug": "usopp-vs-daddy-the-parent-showdown-at-high",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GVWU0EXE0",
+    "number": 51,
+    "title": "Fiery Cooking Battle? Sanji Vs. the Beautiful Chef!",
+    "slug": "fiery-cooking-battle-sanji-vs-the-beautiful-chef",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "GPWUK7J7M",
+    "number": 52,
+    "title": "Buggy's Revenge! the Man Who Smiles On the Execution Platform!",
+    "slug": "buggys-revenge-the-man-who-smiles-on-the-execution-platform",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1475,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "G8WUNXVXK",
+    "number": 53,
+    "title": "The Legend Has Started! Head for the Grand Line!",
+    "slug": "the-legend-has-started-head-for-the-grand-line",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GD9UVKZKN",
+    "number": 54,
+    "title": "Precursor to a New Adventure! Apis, a Mysterious Girl!",
+    "slug": "precursor-to-a-new-adventure-apis-a-mysterious-girl",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "G50UZPNP4",
+    "number": 55,
+    "title": "Miraculous Creature! Apis's Secret and the Legendary Island!",
+    "slug": "miraculous-creature-apiss-secret-and-the-legendary-island",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1475
+      }
+    }
+  },
+  {
+    "id": "GG1U29593",
+    "number": 56,
+    "title": "Eric Attacks! Great Escape from Warship Island!",
+    "slug": "eric-attacks-great-escape-from-warship-island",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1372,
+        "end": 1485
+      }
+    }
+  },
+  {
+    "id": "GEVUZM3MM",
+    "number": 57,
+    "title": "A Solitary Island in the Distant Sea! the Legendary Lost Island!",
+    "slug": "a-solitary-island-in-the-distant-sea-the-legendary-lost-island",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GX9UQXMXZ",
+    "number": 58,
+    "title": "Showdown in the Ruins! Tense Zoro Vs. Eric!",
+    "slug": "showdown-in-the-ruins-tense-zoro-vs-eric",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1445
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9091",
+    "number": 59,
+    "title": "Luffy, Completely Surrounded! Commodore Nelson's Secret Strategy!",
+    "slug": "luffy-completely-surrounded-commodore-nelsons-secret-strategy",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1421
+      }
+    }
+  },
+  {
+    "id": "GJWU2373W",
+    "number": 60,
+    "title": "Through the Sky They Soar! the 1000 Year Legend Lives Again!",
+    "slug": "through-the-sky-they-soar-the-1000-year-legend-lives-again",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1447
+      }
+    }
+  },
+  {
+    "id": "GK9U3J212",
+    "number": 61,
+    "title": "An Angry Showdown! Cross the Red Line!",
+    "slug": "an-angry-showdown-cross-the-red-line",
+    "season": "East Blue (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 110
+      },
+      "credits": {
+        "start": 1375,
+        "end": 1484
+      }
+    }
+  },
+  {
+    "id": "GYP8PZJ1Y",
+    "number": 1,
+    "title": "I’m Luffy! The Man Who’s Gonna Be King of the Pirates!",
+    "slug": "im-luffy-the-man-whos-gonna-be-king-of-the-pirates",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.45
+      }
+    }
+  },
+  {
+    "id": "GR8VMK0GR",
+    "number": 2,
+    "title": "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!",
+    "slug": "enter-the-great-swordsman-pirate-hunter-roronoa-zoro",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.15
+      }
+    }
+  },
+  {
+    "id": "G6DQV238R",
+    "number": 3,
+    "title": "Morgan versus Luffy! Who’s the Mysterious Pretty Girl?",
+    "slug": "morgan-versus-luffy-whos-the-mysterious-pretty-girl",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "GY5VJ1D8Y",
+    "number": 4,
+    "title": "Luffy’s Past! Enter Red-Haired Shanks!",
+    "slug": "luffys-past-enter-red-haired-shanks",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.65
+      }
+    }
+  },
+  {
+    "id": "GRGGVZW7R",
+    "number": 5,
+    "title": "A Terrifying Mysterious Power! Captain Buggy, the Clown Pirate!",
+    "slug": "a-terrifying-mysterious-power-captain-buggy-the-clown-pirate",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.07
+      }
+    }
+  },
+  {
+    "id": "GRE5MZQQ6",
+    "number": 6,
+    "title": "Desperate Situation! Beast Tamer Mohji Vs. Luffy!",
+    "slug": "desperate-situation-beast-tamer-mohji-vs-luffy",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0.12,
+        "end": 125.14
+      }
+    }
+  },
+  {
+    "id": "G69PX2E1Y",
+    "number": 7,
+    "title": "Epic Showdown! Swordsman Zoro Vs. Acrobat Cabaji!",
+    "slug": "epic-showdown-swordsman-zoro-vs-acrobat-cabaji",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "G649G4QZY",
+    "number": 8,
+    "title": "Who Is the Victor? Devil Fruit Power Showdown!",
+    "slug": "who-is-the-victor-devil-fruit-power-showdown",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.23
+      }
+    }
+  },
+  {
+    "id": "G6JQKZPWR",
+    "number": 9,
+    "title": "The Honorable Liar? Captain Usopp!",
+    "slug": "the-honorable-liar-captain-usopp",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.52
+      }
+    }
+  },
+  {
+    "id": "G6K5KZQEY",
+    "number": 10,
+    "title": "The Weirdest Guy Ever! Jango the Hypnotist!",
+    "slug": "the-weirdest-guy-ever-jango-the-hypnotist",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.25
+      }
+    }
+  },
+  {
+    "id": "GRVNM8J3Y",
+    "number": 11,
+    "title": "Expose the Plot! Pirate Butler, Captain Kuro!",
+    "slug": "expose-the-plot-pirate-butler-captain-kuro",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.52
+      }
+    }
+  },
+  {
+    "id": "G6P8PZE16",
+    "number": 12,
+    "title": "Clash With the Black Cat Pirates! the Great Battle On the Slope!",
+    "slug": "clash-with-the-black-cat-pirates-the-great-battle-on-the-slope",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.03
+      }
+    }
+  },
+  {
+    "id": "GY8VMKPGY",
+    "number": 13,
+    "title": "The Terrifying Duo! Meowban Brothers Vs. Zoro!",
+    "slug": "the-terrifying-duo-meowban-brothers-vs-zoro",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "GRDQV2J8Y",
+    "number": 14,
+    "title": "Luffy Back in Action! Miss Kaya's Desperate Resistance!",
+    "slug": "luffy-back-in-action-miss-kayas-desperate-resistance",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.1
+      }
+    }
+  },
+  {
+    "id": "G65VJ1M86",
+    "number": 15,
+    "title": "Beat Kuro! Usopp the Man's Tearful Resolve!",
+    "slug": "beat-kuro-usopp-the-mans-tearful-resolve",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.11
+      }
+    }
+  },
+  {
+    "id": "GYGGVZM7Y",
+    "number": 16,
+    "title": "Protect Kaya! The Usopp Pirates' Great Efforts!",
+    "slug": "protect-kaya-the-usopp-pirates-great-efforts",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.11
+      }
+    }
+  },
+  {
+    "id": "GYE5MZDQR",
+    "number": 17,
+    "title": "Anger Explosion! Kuro Vs. Luffy! How It Ends!",
+    "slug": "anger-explosion-kuro-vs-luffy-how-it-ends",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "GR9PX2Q16",
+    "number": 18,
+    "title": "You're the Weird Creature! Gaimon and His Strange Friends!",
+    "slug": "youre-the-weird-creature-gaimon-and-his-strange-friends",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.52
+      }
+    }
+  },
+  {
+    "id": "GR49G4KZ6",
+    "number": 19,
+    "title": "The Three-Sword Style's Past! Zoro and Kuina's Vow!",
+    "slug": "the-three-sword-styles-past-zoro-and-kuinas-vow",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.07
+      }
+    }
+  },
+  {
+    "id": "GRJQKZXWY",
+    "number": 20,
+    "title": "Famous Cook! Sanji of the Sea Restaurant!",
+    "slug": "famous-cook-sanji-of-the-sea-restaurant",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.45
+      }
+    }
+  },
+  {
+    "id": "GY5VJ17PY",
+    "number": 21,
+    "title": "Unwelcome Customer! Sanji's Food and Ghin's Debt!",
+    "slug": "unwelcome-customer-sanjis-food-and-ghins-debt",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.2
+      }
+    }
+  },
+  {
+    "id": "GRGGVZE4R",
+    "number": 22,
+    "title": "The Strongest Pirate Fleet! Commodore Don Krieg!",
+    "slug": "the-strongest-pirate-fleet-commodore-don-krieg",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.12
+      }
+    }
+  },
+  {
+    "id": "GRE5MZGP6",
+    "number": 23,
+    "title": "Protect Baratie! the Great Pirate, Red Foot Zeff!",
+    "slug": "protect-baratie-the-great-pirate-red-foot-zeff",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.33
+      }
+    }
+  },
+  {
+    "id": "G69PX210Y",
+    "number": 24,
+    "title": "Hawk-Eye Mihawk! the Great Swordsman Zoro Falls at Sea!",
+    "slug": "hawk-eye-mihawk-the-great-swordsman-zoro-falls-at-sea",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.36
+      }
+    }
+  },
+  {
+    "id": "G649G4E3Y",
+    "number": 25,
+    "title": "The Deadly Foot Technique Bursts Forth! Sanji Vs. the Invincible Pearl!",
+    "slug": "the-deadly-foot-technique-bursts-forth-sanji-vs-the-invincible-pearl",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.32
+      }
+    }
+  },
+  {
+    "id": "G6JQKZXDR",
+    "number": 26,
+    "title": "Zeff and Sanji's Dream! the Illusory All Blue!",
+    "slug": "zeff-and-sanjis-dream-the-illusory-all-blue",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.41
+      }
+    }
+  },
+  {
+    "id": "G6K5KZ41Y",
+    "number": 27,
+    "title": "Cool-headed, Cold-hearted Demon! Pirate Fleet Chief Commander Ghin!",
+    "slug": "cool-headed-cold-hearted-demon-pirate-fleet-chief-commander-ghin",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.08
+      }
+    }
+  },
+  {
+    "id": "GRVNM85QY",
+    "number": 28,
+    "title": "I Won't Die! Fierce Battle, Luffy Vs. Krieg!",
+    "slug": "i-wont-die-fierce-battle-luffy-vs-krieg",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.38
+      }
+    }
+  },
+  {
+    "id": "G6P8PZMM6",
+    "number": 29,
+    "title": "The Conclusion of the Deadly Battle! a Spear of Blind Determination!",
+    "slug": "the-conclusion-of-the-deadly-battle-a-spear-of-blind-determination",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.09
+      }
+    }
+  },
+  {
+    "id": "GY8VMK49Y",
+    "number": 30,
+    "title": "Set Sail! the Seafaring Cook Sets Off With Luffy!",
+    "slug": "set-sail-the-seafaring-cook-sets-off-with-luffy",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.18
+      }
+    }
+  },
+  {
+    "id": "GRDQV2P9Y",
+    "number": 31,
+    "title": "The Worst Man in the Eastern Seas! Fishman Pirate Arlong!",
+    "slug": "the-worst-man-in-the-eastern-seas-fishman-pirate-arlong",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.11
+      }
+    }
+  },
+  {
+    "id": "G65VJ1WP6",
+    "number": 32,
+    "title": "Witch of Cocoyashi Village! Arlong's Female Leader!",
+    "slug": "witch-of-cocoyashi-village-arlongs-female-leader",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.34
+      }
+    }
+  },
+  {
+    "id": "GYGGVZQ4Y",
+    "number": 33,
+    "title": "Usopp Dead?! When Is Luffy Going to Make Landfall?!",
+    "slug": "usopp-dead-when-is-luffy-going-to-make-landfall",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "GYE5MZ2PR",
+    "number": 34,
+    "title": "Everyone's Gathered! Usopp Speaks the Truth About Nami!",
+    "slug": "everyones-gathered-usopp-speaks-the-truth-about-nami",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.15
+      }
+    }
+  },
+  {
+    "id": "GR9PX2706",
+    "number": 35,
+    "title": "Untold Past! Female Warrior Bellemere!",
+    "slug": "untold-past-female-warrior-bellemere",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.16
+      }
+    }
+  },
+  {
+    "id": "GR49G4536",
+    "number": 36,
+    "title": "Survive! Mother Bellemere and Nami's Bond!",
+    "slug": "survive-mother-bellemere-and-namis-bond",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.15
+      }
+    }
+  },
+  {
+    "id": "GRJQKZGDY",
+    "number": 37,
+    "title": "Luffy Rises! Result of the Broken Promise!",
+    "slug": "luffy-rises-result-of-the-broken-promise",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.3
+      }
+    }
+  },
+  {
+    "id": "GRK5KZ016",
+    "number": 38,
+    "title": "Luffy in Big Trouble! Fishmen Vs. the Luffy Pirates!",
+    "slug": "luffy-in-big-trouble-fishmen-vs-the-luffy-pirates",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.39
+      }
+    }
+  },
+  {
+    "id": "GYVNM8VQ6",
+    "number": 39,
+    "title": "Luffy Submerged! Zoro Vs. Hatchan the Octopus!",
+    "slug": "luffy-submerged-zoro-vs-hatchan-the-octopus",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.05
+      }
+    }
+  },
+  {
+    "id": "GRP8PZ4MR",
+    "number": 40,
+    "title": "Proud Warriors! Sanji and Usopp's Fierce Battles!",
+    "slug": "proud-warriors-sanji-and-usopps-fierce-battles",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.34
+      }
+    }
+  },
+  {
+    "id": "G68VMKE96",
+    "number": 41,
+    "title": "Luffy at Full Power! Nami's Determination and the Straw Hat!",
+    "slug": "luffy-at-full-power-namis-determination-and-the-straw-hat",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.14
+      }
+    }
+  },
+  {
+    "id": "GYDQV2196",
+    "number": 42,
+    "title": "Explosion! Fishman Arlong's Fierce Assault from the Sea!",
+    "slug": "explosion-fishman-arlongs-fierce-assault-from-the-sea",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.19
+      }
+    }
+  },
+  {
+    "id": "GR5VJ15PR",
+    "number": 43,
+    "title": "End of the Fishman Empire! Nami's My Friend!",
+    "slug": "end-of-the-fishman-empire-namis-my-friend",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.05
+      }
+    }
+  },
+  {
+    "id": "G6GGVZ346",
+    "number": 44,
+    "title": "Setting Out With a Smile! Farewell, Hometown Cocoyashi Village!",
+    "slug": "setting-out-with-a-smile-farewell-hometown-cocoyashi-village",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.29
+      }
+    }
+  },
+  {
+    "id": "G6E5MZNPY",
+    "number": 45,
+    "title": "Bounty! Straw Hat Luffy Becomes Known to the World!",
+    "slug": "bounty-straw-hat-luffy-becomes-known-to-the-world",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.15
+      }
+    }
+  },
+  {
+    "id": "GY9PX240R",
+    "number": 46,
+    "title": "Chase Straw Hat! Little Buggy's Big Adventure!",
+    "slug": "chase-straw-hat-little-buggys-big-adventure",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.65
+      }
+    }
+  },
+  {
+    "id": "GY49G4Z3R",
+    "number": 47,
+    "title": "The Wait Is Over! the Return of Captain Buggy!",
+    "slug": "the-wait-is-over-the-return-of-captain-buggy",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.07
+      }
+    }
+  },
+  {
+    "id": "GYJQKZ5D6",
+    "number": 48,
+    "title": "The Town of the Beginning and the End! Landfall at Logue Town!",
+    "slug": "the-town-of-the-beginning-and-the-end-landfall-at-logue-town",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.1
+      }
+    }
+  },
+  {
+    "id": "GYK5KZG1R",
+    "number": 49,
+    "title": "Kitetsu III and Yubashiri! Zoro's New Swords and the Woman Sergeant Major!",
+    "slug": "kitetsu-iii-and-yubashiri-zoros-new-swords-and-the-woman-sergeant-major",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.01
+      }
+    }
+  },
+  {
+    "id": "G6VNM80QR",
+    "number": 50,
+    "title": "Usopp Vs. Daddy the Parent! Showdown at High!",
+    "slug": "usopp-vs-daddy-the-parent-showdown-at-high",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.21
+      }
+    }
+  },
+  {
+    "id": "GYP8PZKMY",
+    "number": 51,
+    "title": "Fiery Cooking Battle? Sanji Vs. the Beautiful Chef!",
+    "slug": "fiery-cooking-battle-sanji-vs-the-beautiful-chef",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.21
+      }
+    }
+  },
+  {
+    "id": "GR8VMK99R",
+    "number": 52,
+    "title": "Buggy's Revenge! the Man Who Smiles On the Execution Platform!",
+    "slug": "buggys-revenge-the-man-who-smiles-on-the-execution-platform",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.65
+      }
+    }
+  },
+  {
+    "id": "G6DQVG09R",
+    "number": 53,
+    "title": "The Legend Has Started! Head for the Grand Line!",
+    "slug": "the-legend-has-started-head-for-the-grand-line",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.21
+      }
+    }
+  },
+  {
+    "id": "GY5VJG2PY",
+    "number": 54,
+    "title": "Precursor to a New Adventure! Apis, a Mysterious Girl!",
+    "slug": "precursor-to-a-new-adventure-apis-a-mysterious-girl",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.15
+      }
+    }
+  },
+  {
+    "id": "GRGGV7N4R",
+    "number": 55,
+    "title": "Miraculous Creature! Apis's Secret and the Legendary Island!",
+    "slug": "miraculous-creature-apiss-secret-and-the-legendary-island",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.06
+      }
+    }
+  },
+  {
+    "id": "GRE5M0EP6",
+    "number": 56,
+    "title": "Eric Attacks! Great Escape from Warship Island!",
+    "slug": "eric-attacks-great-escape-from-warship-island",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.21
+      }
+    }
+  },
+  {
+    "id": "G69PX9G0Y",
+    "number": 57,
+    "title": "A Solitary Island in the Distant Sea! the Legendary Lost Island!",
+    "slug": "a-solitary-island-in-the-distant-sea-the-legendary-lost-island",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.05
+      }
+    }
+  },
+  {
+    "id": "G649GW23Y",
+    "number": 58,
+    "title": "Showdown in the Ruins! Tense Zoro Vs. Eric!",
+    "slug": "showdown-in-the-ruins-tense-zoro-vs-eric",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.27
+      }
+    }
+  },
+  {
+    "id": "G6JQK47DR",
+    "number": 59,
+    "title": "Luffy, Completely Surrounded! Commodore Nelson's Secret Strategy!",
+    "slug": "luffy-completely-surrounded-commodore-nelsons-secret-strategy",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.13
+      }
+    }
+  },
+  {
+    "id": "G6K5K1D1Y",
+    "number": 60,
+    "title": "Through the Sky They Soar! the 1000 Year Legend Lives Again!",
+    "slug": "through-the-sky-they-soar-the-1000-year-legend-lives-again",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.03
+      }
+    }
+  },
+  {
+    "id": "GRVNM79QY",
+    "number": 61,
+    "title": "An Angry Showdown! Cross the Red Line!",
+    "slug": "an-angry-showdown-cross-the-red-line",
+    "season": "East Blue Special Edition HD, Subtitled (1-61)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 125.06
+      }
+    }
+  },
+  {
+    "id": "GK9U3J3WX",
+    "number": 422,
+    "title": "A Deadly Infiltration! the Underwater Prison Impel Down",
+    "slug": "a-deadly-infiltration-the-underwater-prison-impel-down",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 258
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 1338,
+        "end": 1385
+      }
+    }
+  },
+  {
+    "id": "GMKUX2X0G",
+    "number": 423,
+    "title": "A Reunion in Hell?! the Man Who Ate the Chop-Chop Fruit!",
+    "slug": "a-reunion-in-hell-the-man-who-ate-the-chop-chop-fruit",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 300
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GPWUK7KM9",
+    "number": 424,
+    "title": "Break Through the Crimson Hell! Buggy's Chaos-Inducing Plan",
+    "slug": "break-through-the-crimson-hell-buggys-chaos-inducing-plan",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 251
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G8WUNXNQV",
+    "number": 425,
+    "title": "The Strongest Man in the Prison! Poison Man Magellan Appears!",
+    "slug": "the-strongest-man-in-the-prison-poison-man-magellan-appears",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 246
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GD9UVKV0V",
+    "number": 426,
+    "title": "A Special Presentation Related to the Movie: A Gold Lion's Ambition On the Move",
+    "slug": "a-special-presentation-related-to-the-movie-a-gold-lions-ambition-on-the-move",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 264
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPZ3G",
+    "number": 427,
+    "title": "A Special Presentation Related to the Movie! Little East Blue in Danger!",
+    "slug": "a-special-presentation-related-to-the-movie-little-east-blue-in-danger",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 262
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G0DUNPNEQ",
+    "number": 428,
+    "title": "A Special Presentation Related to the Movie! the Fierce Onslaught of the Amigo Pirates!",
+    "slug": "a-special-presentation-related-to-the-movie-the-fierce-onslaught-of-the-amigo-pirates",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 266
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 982,
+        "end": 1036
+      }
+    }
+  },
+  {
+    "id": "G7PU4E4NW",
+    "number": 429,
+    "title": "A Special Presentation Related to the Movie! Luffy Vs. Largo: The Battle Is On!",
+    "slug": "a-special-presentation-related-to-the-movie-luffy-vs-largo-the-battle-is-on",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 296
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 1316,
+        "end": 1344
+      }
+    }
+  },
+  {
+    "id": "GX9UQXQ89",
+    "number": 430,
+    "title": "A Warlord in Prison! Jimbei, the Honorable Pirate!",
+    "slug": "a-warlord-in-prison-jimbei-the-honorable-pirate",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 309
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G14U4D4Z0",
+    "number": 431,
+    "title": "Chief Guard Saldeath's Trap! Level 3: Starvation Hell!",
+    "slug": "chief-guard-saldeaths-trap-level-3-starvation-hell",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 292
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GJWU232D3",
+    "number": 432,
+    "title": "The Unleashed Swan! a Reunion With Bon Clay!",
+    "slug": "the-unleashed-swan-a-reunion-with-bon-clay",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 285
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GN7UDED3Q",
+    "number": 433,
+    "title": "Warden Magellan's Strategy! Straw Hat Entrapment Completed!",
+    "slug": "warden-magellans-strategy-straw-hat-entrapment-completed",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 247
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G31UX1XJ4",
+    "number": 434,
+    "title": "All Forces Have Gathered! the Battle On Level 4, the Burning Heat Hell!",
+    "slug": "all-forces-have-gathered-the-battle-on-level-4-the-burning-heat-hell",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 296
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G2XU0K0MX",
+    "number": 435,
+    "title": "Mighty Magellan! Bon Clay Bugs Out",
+    "slug": "mighty-magellan-bon-clay-bugs-out",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 266
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKVWM",
+    "number": 436,
+    "title": "The Showdown Has Come! Luffy's Desperate Last Attack!",
+    "slug": "the-showdown-has-come-luffys-desperate-last-attack",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 317
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GQJUGJGXM",
+    "number": 437,
+    "title": "For His Friend! Bon Clay Goes to the Deadly Rescue!",
+    "slug": "for-his-friend-bon-clay-goes-to-the-deadly-rescue",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 259
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPZ8G",
+    "number": 438,
+    "title": "A Paradise in Hell! Impel Down Level 5.5!",
+    "slug": "a-paradise-in-hell-impel-down-level-55",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "intro": {
+        "start": 15,
+        "end": 213
+      }
+    }
+  },
+  {
+    "id": "GG1U292KK",
+    "number": 439,
+    "title": "Luffy's Treatment Begins! Ivan-san's Miraculous Power!",
+    "slug": "luffys-treatment-begins-ivan-sans-miraculous-power",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 279
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 1344,
+        "end": 1372
+      }
+    }
+  },
+  {
+    "id": "GEVUZMZ1P",
+    "number": 440,
+    "title": "Believe in Miracles! Bon Clay's Cries from the Heart",
+    "slug": "believe-in-miracles-bon-clays-cries-from-the-heart",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 234
+      },
+      "intro": {
+        "start": 14,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GX9UQXQV9",
+    "number": 441,
+    "title": "Luffy's Back! Ivan-san Begins the Breakout Plan!!",
+    "slug": "luffys-back-ivan-san-begins-the-breakout-plan",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 239
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9QGE",
+    "number": 442,
+    "title": "Ace's Convoy Begins! Battle On the Lowest Floor, Level 6!",
+    "slug": "aces-convoy-begins-battle-on-the-lowest-floor-level-6",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 305
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GN7UDED8Q",
+    "number": 443,
+    "title": "The Ultimate Team Has Formed! Shaking Impel Down!",
+    "slug": "the-ultimate-team-has-formed-shaking-impel-down",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 326
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GK9U3J39X",
+    "number": 444,
+    "title": "Even More Chaos! Here Comes Blackbeard Teech!",
+    "slug": "even-more-chaos-here-comes-blackbeard-teech",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 253
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 1060,
+        "end": 1110
+      }
+    }
+  },
+  {
+    "id": "G31UX1X54",
+    "number": 445,
+    "title": "The Dangerous Encounter! Blackbeard and Shiryu of the Rain!",
+    "slug": "the-dangerous-encounter-blackbeard-and-shiryu-of-the-rain",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 318
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GPWUK7K39",
+    "number": 446,
+    "title": "No Price Too High! Serious Hannyabal!",
+    "slug": "no-price-too-high-serious-hannyabal",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 233
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKVNM",
+    "number": 447,
+    "title": "Jet Pistol of Anger! Luffy Vs. Blackbeard!",
+    "slug": "jet-pistol-of-anger-luffy-vs-blackbeard",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 336
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GQJUGJG4M",
+    "number": 448,
+    "title": "Stop Magellan! Ivan-san's Esoteric Technique Explodes",
+    "slug": "stop-magellan-ivan-sans-esoteric-technique-explodes",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 309
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPZJG",
+    "number": 449,
+    "title": "Magellan's Tricky Move! a Foiled Escape Plan",
+    "slug": "magellans-tricky-move-a-foiled-escape-plan",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 269
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GG1U2927K",
+    "number": 450,
+    "title": "The Escapee Team in Trouble! the Forbidden Move: Venom Demon!",
+    "slug": "the-escapee-team-in-trouble-the-forbidden-move-venom-demon",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 293
+      },
+      "intro": {
+        "start": 14,
+        "end": 163
+      },
+      "credits": {
+        "start": 1363,
+        "end": 1400
+      }
+    }
+  },
+  {
+    "id": "G7PU4E4KW",
+    "number": 451,
+    "title": "Come, Final Miracle! Break Through the Gate of Justice!",
+    "slug": "come-final-miracle-break-through-the-gate-of-justice",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 296
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GX9UQXQN9",
+    "number": 452,
+    "title": "To the Navy Headquarters! Off to Rescue Ace!",
+    "slug": "to-the-navy-headquarters-off-to-rescue-ace",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 288
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9QPE",
+    "number": 453,
+    "title": "The Friends' Whereabouts! the Weatheria Report and the Cyborg Animals!",
+    "slug": "the-friends-whereabouts-the-weatheria-report-and-the-cyborg-animals",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 294
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GJWU23243",
+    "number": 454,
+    "title": "The Friends' Whereabouts! the Chick of a Giant Bird and a Pink Showdown!",
+    "slug": "the-friends-whereabouts-the-chick-of-a-giant-bird-and-a-pink-showdown",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 281
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GMKUX2XJG",
+    "number": 455,
+    "title": "The Friends' Whereabouts! Revolutionaries and the Gorging Forest's Trap!",
+    "slug": "the-friends-whereabouts-revolutionaries-and-the-gorging-forests-trap",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 298
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GVWU0E0DW",
+    "number": 456,
+    "title": "The Friends' Whereabouts! a Huge Tomb and the Panty Debt!",
+    "slug": "the-friends-whereabouts-a-huge-tomb-and-the-panty-debt",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 224
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPMG7",
+    "number": 457,
+    "title": "A Special Retrospective Before Marineford! the Vow of Brotherhood!",
+    "slug": "a-special-retrospective-before-marineford-the-vow-of-brotherhood",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 224
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GWDU8X70W",
+    "number": 458,
+    "title": "A Special Retrospective Before Marineford! the Three Navy Admirals Come Together!",
+    "slug": "a-special-retrospective-before-marineford-the-three-navy-admirals-come-together",
+    "season": "Impel Down (422-458)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 212
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      },
+      "credits": {
+        "start": 1366,
+        "end": 1400
+      }
+    }
+  },
+  {
+    "id": "GG1U29X19",
+    "number": 459,
+    "title": "Ticking Down to the Time of Battle! the Navy's Strongest Lineup in Position!",
+    "slug": "ticking-down-to-the-time-of-battle-the-navys-strongest-lineup-in-position",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 232
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZMW0E",
+    "number": 460,
+    "title": "A Vast Fleet Appears! Here Comes the Whitebeard Pirates!",
+    "slug": "a-vast-fleet-appears-here-comes-the-whitebeard-pirates",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 288
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ945",
+    "number": 461,
+    "title": "The Beginning of the War! Ace and Whitebeard's Past!",
+    "slug": "the-beginning-of-the-war-ace-and-whitebeards-past",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 283
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GX9UQX32W",
+    "number": 462,
+    "title": "The Force That Could Destroy the World! the Power of the Tremor-Tremor Fruit!",
+    "slug": "the-force-that-could-destroy-the-world-the-power-of-the-tremor-tremor-fruit",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 307
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9WD5",
+    "number": 463,
+    "title": "An All-Encompassing Inferno!! Admiral Akainu's Power!",
+    "slug": "an-all-encompassing-inferno-admiral-akainus-power",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 295
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G14U4DVZQ",
+    "number": 464,
+    "title": "A Descendant of the Beast! Little Oars Jr. Full Speed Ahead!",
+    "slug": "a-descendant-of-the-beast-little-oars-jr-full-speed-ahead",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 327
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      },
+      "credits": {
+        "start": 870,
+        "end": 885
+      }
+    }
+  },
+  {
+    "id": "GN7UDEN3J",
+    "number": 465,
+    "title": "Justice for the Winners! Sengoku's Strategy in Action!",
+    "slug": "justice-for-the-winners-sengokus-strategy-in-action",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 256
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GK9U3JGP3",
+    "number": 466,
+    "title": "Straw Hat Team Arrives! Tension Grows at the Batlefield",
+    "slug": "straw-hat-team-arrives-tension-grows-at-the-batlefield",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 276
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G50UZPM3M",
+    "number": 467,
+    "title": "Even if It Means Death! Luffy Vs. The Navy, the Battle Starts!",
+    "slug": "even-if-it-means-death-luffy-vs-the-navy-the-battle-starts",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 311
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GG1U29XPP",
+    "number": 468,
+    "title": "Hard Battles, One After Another! Devil Fruit Eaters Vs. Devil Fruit Eaters!",
+    "slug": "hard-battles-one-after-another-devil-fruit-eaters-vs-devil-fruit-eaters",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 246
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZMWV5",
+    "number": 469,
+    "title": "Kuma's Transformation! Ivan-san's Blow of Anger!",
+    "slug": "kumas-transformation-ivan-sans-blow-of-anger",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 344
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G14U4DVZW",
+    "number": 470,
+    "title": "The Great Swordsman Mihawk! Luffy Comes Under the Attack of the Black Sword!",
+    "slug": "the-great-swordsman-mihawk-luffy-comes-under-the-attack-of-the-black-sword",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 294
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GN7UDEN3E",
+    "number": 471,
+    "title": "The Extermination Strategy in Action! the Power of the Pacifistas!",
+    "slug": "the-extermination-strategy-in-action-the-power-of-the-pacifistas",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 254
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GVWU0E8G4",
+    "number": 472,
+    "title": "Akainu's Plot! Whitebeard Entrapped!",
+    "slug": "akainus-plot-whitebeard-entrapped",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 304
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GPWUK782V",
+    "number": 473,
+    "title": "The Encircling Walls Activated! the Whitebeard Pirates Backed Into a Corner!",
+    "slug": "the-encircling-walls-activated-the-whitebeard-pirates-backed-into-a-corner",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 318
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G2XU0KNP7",
+    "number": 474,
+    "title": "Execution Order Issued! Break Through the Encircling Walls!",
+    "slug": "execution-order-issued-break-through-the-encircling-walls",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 275
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKDW3",
+    "number": 475,
+    "title": "Moving Into the Final Phase! Whitebeard's Trump Card for Recovery!",
+    "slug": "moving-into-the-final-phase-whitebeards-trump-card-for-recovery",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 385
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GQJUGJMXG",
+    "number": 476,
+    "title": "Luffy at the End of His Tether! an All-out Battle at the Oris Plaza!",
+    "slug": "luffy-at-the-end-of-his-tether-an-all-out-battle-at-the-oris-plaza",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 362
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GWDU8X740",
+    "number": 477,
+    "title": "The Power That Will Shorten One's Life! Energy Hormone, Redux!",
+    "slug": "the-power-that-will-shorten-ones-life-energy-hormone-redux",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 338
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZMW15",
+    "number": 478,
+    "title": "To Live up to a Promise! Luffy and Coby Collide!",
+    "slug": "to-live-up-to-a-promise-luffy-and-coby-collide",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 339
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ9KD",
+    "number": 479,
+    "title": "The Scaffold at Last! the Way to Ace Has Opened!",
+    "slug": "the-scaffold-at-last-the-way-to-ace-has-opened",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 308
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GX9UQX3V7",
+    "number": 480,
+    "title": "Each On Different Paths! Luffy Vs. Garp!",
+    "slug": "each-on-different-paths-luffy-vs-garp",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 316
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G14U4DVKW",
+    "number": 481,
+    "title": "Ace Rescued! Whitebeard's Final Order!",
+    "slug": "ace-rescued-whitebeards-final-order",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 306
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1284,
+        "end": 1326
+      }
+    }
+  },
+  {
+    "id": "GN7UDEN8E",
+    "number": 482,
+    "title": "The Power That Can Burn Even Fire! Akainu's Ruthless Pursuit!",
+    "slug": "the-power-that-can-burn-even-fire-akainus-ruthless-pursuit",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 260
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 866,
+        "end": 889
+      }
+    }
+  },
+  {
+    "id": "GMKUX2ENV",
+    "number": 483,
+    "title": "Looking for the Answer! Fire Fist Ace Dies On the Battlefield!",
+    "slug": "looking-for-the-answer-fire-fist-ace-dies-on-the-battlefield",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 296
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1267,
+        "end": 1349
+      }
+    }
+  },
+  {
+    "id": "G31UX1V5W",
+    "number": 484,
+    "title": "The Navy Headquarters Falls! Whitebeard's Unspeakable Wrath!",
+    "slug": "the-navy-headquarters-falls-whitebeards-unspeakable-wrath",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 292
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G2XU0KNM7",
+    "number": 485,
+    "title": "Ending the Matter! Whitebeard Vs. the Blackbeard Pirates!",
+    "slug": "ending-the-matter-whitebeard-vs-the-blackbeard-pirates",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKDN3",
+    "number": 486,
+    "title": "The Show Begins! Blackbeard's Plot Is Revealed!",
+    "slug": "the-show-begins-blackbeards-plot-is-revealed",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 270
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GQJUGJM4G",
+    "number": 487,
+    "title": "The Insatiable Akainu! Lava Fists Pummel Luffy!",
+    "slug": "the-insatiable-akainu-lava-fists-pummel-luffy",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 247
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GG1U29X7P",
+    "number": 488,
+    "title": "The Desperate Scream! Courageous Moments That Will Change the Future!",
+    "slug": "the-desperate-scream-courageous-moments-that-will-change-the-future",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 363
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G0DUNPMQV",
+    "number": 489,
+    "title": "Here Comes Shanks! the War of the Best Is Finally Over!",
+    "slug": "here-comes-shanks-the-war-of-the-best-is-finally-over",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 270
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G7PU4E3K5",
+    "number": 490,
+    "title": "Mighty Leaders Face Each Other Down! Heralding the \"New Era\"!",
+    "slug": "mighty-leaders-face-each-other-down-heralding-the-new-era",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 260
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GX9UQX3N7",
+    "number": 491,
+    "title": "Landing at the Maiden Island! the Harsh Reality Falls Upon Luffy!",
+    "slug": "landing-at-the-maiden-island-the-harsh-reality-falls-upon-luffy",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 239
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G68VMP176",
+    "number": 492,
+    "title": "The Strongest Tag-Team!  Luffy and Toriko's Hard Struggle!",
+    "slug": "the-strongest-tag-team--luffy-and-torikos-hard-struggle",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 165.34
+      }
+    }
+  },
+  {
+    "id": "GJWU23Q4G",
+    "number": 493,
+    "title": "Luffy and Ace! the Story of How the Brothers Met!",
+    "slug": "luffy-and-ace-the-story-of-how-the-brothers-met",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 258
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GN7UDEN5E",
+    "number": 494,
+    "title": "Here Comes Sabo! the Boy at the Gray Terminal!",
+    "slug": "here-comes-sabo-the-boy-at-the-gray-terminal",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 272
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GMKUX2EJV",
+    "number": 495,
+    "title": "I Won't Run! Ace's Desperate Rescue Operation!",
+    "slug": "i-wont-run-aces-desperate-rescue-operation",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 239
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G31UX1VMW",
+    "number": 496,
+    "title": "To the Sea Someday! the Pledge of the Three Brats!",
+    "slug": "to-the-sea-someday-the-pledge-of-the-three-brats",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 227
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G2XU0KNZ7",
+    "number": 497,
+    "title": "Leaving the Dadan Family for Good?! the Kids' Hideout Has Been Built!",
+    "slug": "leaving-the-dadan-family-for-good-the-kids-hideout-has-been-built",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 241
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKD73",
+    "number": 498,
+    "title": "Luffy Becoming an Apprentice?! a Man Who Fought Against the King of the Pirates!",
+    "slug": "luffy-becoming-an-apprentice-a-man-who-fought-against-the-king-of-the-pirates",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 302
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GQJUGJMDG",
+    "number": 499,
+    "title": "The Battle Against the Big Tiger! Who Is Going to Be Captain?!",
+    "slug": "the-battle-against-the-big-tiger-who-is-going-to-be-captain",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 245
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GWDU8X790",
+    "number": 500,
+    "title": "Freedom Taken Away! the Nobles' Plot Closing in On the Brothers!",
+    "slug": "freedom-taken-away-the-nobles-plot-closing-in-on-the-brothers",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 232
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G0DUNPM3V",
+    "number": 501,
+    "title": "The Fire Has Been Set! the Gray Terminal in Crisis!",
+    "slug": "the-fire-has-been-set-the-gray-terminal-in-crisis",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 280
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZMWP5",
+    "number": 502,
+    "title": "Where Can Freedom be Found? A Sad Departure of a Boy!",
+    "slug": "where-can-freedom-be-found-a-sad-departure-of-a-boy",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 235
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ9XD",
+    "number": 503,
+    "title": "Take Good Care of Him! A Letter from the Brother!",
+    "slug": "take-good-care-of-him-a-letter-from-the-brother",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 234
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9W3Z",
+    "number": 504,
+    "title": "To Live Up To The Promise! Departures Of Their Own!",
+    "slug": "to-live-up-to-the-promise-departures-of-their-own",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 232
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GN7UDENZE",
+    "number": 505,
+    "title": "I Want To See Them! Luffy's Mournful Cry!",
+    "slug": "i-want-to-see-them-luffys-mournful-cry",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 264
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GMKUX2EZV",
+    "number": 506,
+    "title": "Straw Hats In Shock! The Bad News Has Reached Them!",
+    "slug": "straw-hats-in-shock-the-bad-news-has-reached-them",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 288
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G31UX1VPW",
+    "number": 507,
+    "title": "Reunited With Dark King Rayleigh! Decision Time for Luffy!",
+    "slug": "reunited-with-dark-king-rayleigh-decision-time-for-luffy",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 227
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GPWUK78QV",
+    "number": 508,
+    "title": "Back to Our Captain! a Jail Break at the Sky Island and the Incident On the Winter Island!",
+    "slug": "back-to-our-captain-a-jail-break-at-the-sky-island-and-the-incident-on-the-winter-island",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 231
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G8WUNX723",
+    "number": 509,
+    "title": "Encounter! the Great Swordsman Mihawk! Zoro's Self-Willed Deadly Struggle!",
+    "slug": "encounter-the-great-swordsman-mihawk-zoros-self-willed-deadly-struggle",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "intro": {
+        "start": 15,
+        "end": 213
+      }
+    }
+  },
+  {
+    "id": "GD9UVKE2G",
+    "number": 510,
+    "title": "A Disaster for Sanji! the Queen's Return to the Kingdom!",
+    "slug": "a-disaster-for-sanji-the-queens-return-to-the-kingdom",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 242
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G50UZPMEM",
+    "number": 511,
+    "title": "Unexpected Relanding! Luffy, to Marineford!",
+    "slug": "unexpected-relanding-luffy-to-marineford",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 250
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GG1U29XDP",
+    "number": 512,
+    "title": "With Hopes It Will Reach My Friends! Big News Spreading Fast!",
+    "slug": "with-hopes-it-will-reach-my-friends-big-news-spreading-fast",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 225
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZMW85",
+    "number": 513,
+    "title": "Pirates Get On the Move! Astounding New World!",
+    "slug": "pirates-get-on-the-move-astounding-new-world",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 288
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ9DD",
+    "number": 514,
+    "title": "Living Through Hell! Sanji's Fight for His Manhood!",
+    "slug": "living-through-hell-sanjis-fight-for-his-manhood",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 225
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9WMZ",
+    "number": 515,
+    "title": "I Will Get Much, Much Stronger! Zoro's Pledge to His Captain!",
+    "slug": "i-will-get-much-much-stronger-zoros-pledge-to-his-captain",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "intro": {
+        "start": 165,
+        "end": 213
+      },
+      "credits": {
+        "start": 1435,
+        "end": 1440
+      }
+    }
+  },
+  {
+    "id": "GN7UDENWE",
+    "number": 516,
+    "title": "Luffy's Training Begins! To the Place We Promised in 2 Years!",
+    "slug": "luffys-training-begins-to-the-place-we-promised-in-2-years",
+    "season": "Marineford (459-516)",
+    "segments": {
+      "recap": {
+        "start": 163,
+        "end": 274
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1289,
+        "end": 1380
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ95Q",
+    "number": 517,
+    "title": "The Beginning of the New Chapter! The Straw Hats Reunited!",
+    "slug": "the-beginning-of-the-new-chapter-the-straw-hats-reunited",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 199,
+        "end": 322
+      }
+    }
+  },
+  {
+    "id": "GX9UQX3JX",
+    "number": 518,
+    "title": "An Explosive Situation! Luffy vs. Fake Luffy!",
+    "slug": "an-explosive-situation-luffy-vs-fake-luffy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 235
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9W1N",
+    "number": 519,
+    "title": "The Navy Has Set Out! the Straw Hats in Danger!",
+    "slug": "the-navy-has-set-out-the-straw-hats-in-danger",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G14U4DV9M",
+    "number": 520,
+    "title": "Big Guns Assembled! the Danger of the Fake Straw Hats!",
+    "slug": "big-guns-assembled-the-danger-of-the-fake-straw-hats",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 240
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      },
+      "credits": {
+        "start": 1138,
+        "end": 1243
+      }
+    }
+  },
+  {
+    "id": "GN7UDEN22",
+    "number": 521,
+    "title": "The Battle Is On! Show Them What You Got from Training!",
+    "slug": "the-battle-is-on-show-them-what-you-got-from-training",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 262
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G50UZPMX0",
+    "number": 522,
+    "title": "Everyone Together! Luffy, Setting Out for the New World!",
+    "slug": "everyone-together-luffy-setting-out-for-the-new-world",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 279
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GWDU8X7JV",
+    "number": 523,
+    "title": "A Surprising Fact! the Man Who Guarded the Sunny!",
+    "slug": "a-surprising-fact-the-man-who-guarded-the-sunny",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 249
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G0DUNPMKX",
+    "number": 524,
+    "title": "Deadly Combat Under the Sea! the Demon of the Ocean Strikes!",
+    "slug": "deadly-combat-under-the-sea-the-demon-of-the-ocean-strikes",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G7PU4E313",
+    "number": 525,
+    "title": "Lost in the Deep Sea! the Straw Hats Get Separated!",
+    "slug": "lost-in-the-deep-sea-the-straw-hats-get-separated",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GX9UQX3W8",
+    "number": 526,
+    "title": "Undersea Volcanic Eruption! Drifting to the Fish-Man Island!",
+    "slug": "undersea-volcanic-eruption-drifting-to-the-fish-man-island",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9WVG",
+    "number": 527,
+    "title": "Landing at the Fish-Man Island! Beautiful Mermaids!",
+    "slug": "landing-at-the-fish-man-island-beautiful-mermaids",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 296
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GJWU23Q0M",
+    "number": 528,
+    "title": "Excitement Blow-out! Sanji's Life Under Threat!",
+    "slug": "excitement-blow-out-sanjis-life-under-threat",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 368
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GMKUX2EPW",
+    "number": 529,
+    "title": "The Fish-Man Island Will Be Annihilated?! Sharley's Prophecy!",
+    "slug": "the-fish-man-island-will-be-annihilated-sharleys-prophecy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 253
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GVWU0E87Q",
+    "number": 530,
+    "title": "The King of the Fish-Man Island! Neptune, the God of the Sea!",
+    "slug": "the-king-of-the-fish-man-island-neptune-the-god-of-the-sea",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 231
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GPWUK78V7",
+    "number": 531,
+    "title": "The Ryugu Palace! Taken by the Shark That They Saved!",
+    "slug": "the-ryugu-palace-taken-by-the-shark-that-they-saved",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 212
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G8WUNX71M",
+    "number": 532,
+    "title": "A Coward and a Crybaby! the Princess in the Hard Shell Tower!",
+    "slug": "a-coward-and-a-crybaby-the-princess-in-the-hard-shell-tower",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 280
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GD9UVKE3Q",
+    "number": 533,
+    "title": "It's an Emergency! the Ryugu Palace Is Occupied!",
+    "slug": "its-an-emergency-the-ryugu-palace-is-occupied",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 291
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPMV0",
+    "number": 534,
+    "title": "The Ryugu Palace in Shock! the Kidnapping of Shirahoshi!",
+    "slug": "the-ryugu-palace-in-shock-the-kidnapping-of-shirahoshi",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GWDU8X72V",
+    "number": 535,
+    "title": "Hordy's Onslaught! the Retaliatory Plan Set Into Motion!",
+    "slug": "hordys-onslaught-the-retaliatory-plan-set-into-motion",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G0DUNPM2X",
+    "number": 536,
+    "title": "The Battle in the Ryugu Palace! Zoro vs. Hordy!",
+    "slug": "the-battle-in-the-ryugu-palace-zoro-vs-hordy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 321
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GQJUGQ3X4",
+    "number": 537,
+    "title": "Keep Shirahoshi Safe! Decken Close Behind!",
+    "slug": "keep-shirahoshi-safe-decken-close-behind",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 308
+      },
+      "intro": {
+        "start": 14,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G7PU4E373",
+    "number": 538,
+    "title": "The Straw Hats Defeated?! Hordy Gains Control of the Ryugu Palace!",
+    "slug": "the-straw-hats-defeated-hordy-gains-control-of-the-ryugu-palace",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 308
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GX9UQX3E8",
+    "number": 539,
+    "title": "The Haunting Ties! Nami and the Fish-Man Pirates!",
+    "slug": "the-haunting-ties-nami-and-the-fish-man-pirates",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 39,
+        "end": 163
+      },
+      "credits": {
+        "start": 1136,
+        "end": 1161
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9W5G",
+    "number": 540,
+    "title": "A Hero Who Freed the Slaves! an Adventurer Tiger!",
+    "slug": "a-hero-who-freed-the-slaves-an-adventurer-tiger",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GVWU0E8MQ",
+    "number": 541,
+    "title": "Kizaru Appears! a Trap to Catch Tiger!",
+    "slug": "kizaru-appears-a-trap-to-catch-tiger",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 244
+      },
+      "intro": {
+        "start": 39,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G68VMPK06",
+    "number": 542,
+    "title": "A Team is Formed! Save Chopper",
+    "slug": "a-team-is-formed-save-chopper",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 0,
+        "end": 165.11
+      }
+    }
+  },
+  {
+    "id": "G2XU0KN7E",
+    "number": 543,
+    "title": "The Death of the Hero! a Shocking Truth of Tiger!",
+    "slug": "the-death-of-the-hero-a-shocking-truth-of-tiger",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 261
+      },
+      "intro": {
+        "start": 39,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GZ7UVKDG1",
+    "number": 544,
+    "title": "The Sun Pirates Split! Jimbei vs. Arlong!",
+    "slug": "the-sun-pirates-split-jimbei-vs-arlong",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GQJUGJM53",
+    "number": 545,
+    "title": "Shaking Fish-Man Island! a Celestial Dragon Drifts In!",
+    "slug": "shaking-fish-man-island-a-celestial-dragon-drifts-in",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 330
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GWDU8X0VV",
+    "number": 546,
+    "title": "A Sudden Tragedy! a Gunshot Shuts Down the Future!",
+    "slug": "a-sudden-tragedy-a-gunshot-shuts-down-the-future",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 255
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1354,
+        "end": 1400
+      }
+    }
+  },
+  {
+    "id": "G0DUNPZGX",
+    "number": 547,
+    "title": "Back to the Present! Hordy Makes a Move!",
+    "slug": "back-to-the-present-hordy-makes-a-move",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 215
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G7PU4E8P3",
+    "number": 548,
+    "title": "The Kingdom in Shock! an Order to Execute Neptune Issued!",
+    "slug": "the-kingdom-in-shock-an-order-to-execute-neptune-issued",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ4Z4",
+    "number": 549,
+    "title": "A Rift Opens up! Luffy vs. Jimbei!",
+    "slug": "a-rift-opens-up-luffy-vs-jimbei",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9DKG",
+    "number": 550,
+    "title": "Something Has Happened to Hordy! the True Power of the Evil Drug!",
+    "slug": "something-has-happened-to-hordy-the-true-power-of-the-evil-drug",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 222
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GN7UDE0XW",
+    "number": 551,
+    "title": "The Battle Is On! at Conchchorde Plaza!",
+    "slug": "the-battle-is-on-at-conchchorde-plaza",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 308
+      },
+      "intro": {
+        "start": 39,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GK9U3JWV4",
+    "number": 552,
+    "title": "A Surprising Confession! The Truth Behind the Assassination of Otohime!",
+    "slug": "a-surprising-confession-the-truth-behind-the-assassination-of-otohime",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 286
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GVWU0E1NQ",
+    "number": 553,
+    "title": "Shirahoshi's Tears! Luffy Finally Shows up!",
+    "slug": "shirahoshis-tears-luffy-finally-shows-up",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 337
+      },
+      "intro": {
+        "start": 39,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GPWUK7MN7",
+    "number": 554,
+    "title": "A Big Clash! the Straw Hats vs. a Hundred Thousand Enemies!",
+    "slug": "a-big-clash-the-straw-hats-vs-a-hundred-thousand-enemies",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GZ7UVK9Q1",
+    "number": 555,
+    "title": "Deadly Attacks One After Another! Zoro and Sanji Join the Battle!",
+    "slug": "deadly-attacks-one-after-another-zoro-and-sanji-join-the-battle",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GD9UVK79Q",
+    "number": 556,
+    "title": "Unveiled! the Secret Weapons of the Sunny!",
+    "slug": "unveiled-the-secret-weapons-of-the-sunny",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 310
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G50UZPGK0",
+    "number": 557,
+    "title": "Iron Pirate! Here Comes General Franky!",
+    "slug": "iron-pirate-here-comes-general-franky",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GG1U29155",
+    "number": 558,
+    "title": "The Noah Closing in! The Fish-Man Island Facing Destruction!",
+    "slug": "the-noah-closing-in-the-fish-man-island-facing-destruction",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 282
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZM03Z",
+    "number": 559,
+    "title": "Hurry up, Luffy! Shirahoshi's Life in Jeopardy!",
+    "slug": "hurry-up-luffy-shirahoshis-life-in-jeopardy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 315
+      },
+      "intro": {
+        "start": 39,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GX9UQX2M8",
+    "number": 560,
+    "title": "The Fierce Fight Begins! Luffy vs. Hordy!",
+    "slug": "the-fierce-fight-begins-luffy-vs-hordy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 350
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G4VUQ9D0G",
+    "number": 561,
+    "title": "A Massive Confused Fight! the Straw Hats vs. the New Fish-Man Pirates!",
+    "slug": "a-massive-confused-fight-the-straw-hats-vs-the-new-fish-man-pirates",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GN7UDE0KW",
+    "number": 562,
+    "title": "Luffy Loses the Fight?! Hordy's Long Awaited Revenge!",
+    "slug": "luffy-loses-the-fight-hordys-long-awaited-revenge",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 275
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GK9U3JW24",
+    "number": 563,
+    "title": "A Shocking Fact! the True Identity of Hordy!",
+    "slug": "a-shocking-fact-the-true-identity-of-hordy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 378
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GVWU0E1XQ",
+    "number": 564,
+    "title": "Back to Zero! Earnest Wishes for Luffy!",
+    "slug": "back-to-zero-earnest-wishes-for-luffy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 326
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G2XU0K91E",
+    "number": 565,
+    "title": "Luffy's All-out Attack! Red Hawk Blasts!",
+    "slug": "luffys-all-out-attack-red-hawk-blasts",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 295
+      },
+      "intro": {
+        "start": 39,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G8WUNX5VM",
+    "number": 566,
+    "title": "Coming to an End! the Final Decisive Battle Against Hordy!",
+    "slug": "coming-to-an-end-the-final-decisive-battle-against-hordy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 40,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GQJUGJW03",
+    "number": 567,
+    "title": "Stop, Noah! Desperate Elephant Gatling!",
+    "slug": "stop-noah-desperate-elephant-gatling",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 328
+      },
+      "intro": {
+        "start": 40,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G50UZPGN0",
+    "number": 568,
+    "title": "To the Future! the Path to the Sun!",
+    "slug": "to-the-future-the-path-to-the-sun",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 263
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1155,
+        "end": 1253
+      }
+    }
+  },
+  {
+    "id": "GG1U291V5",
+    "number": 569,
+    "title": "The Secret Revealed! the Truth About the Ancient Weapon!",
+    "slug": "the-secret-revealed-the-truth-about-the-ancient-weapon",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 40,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZM0QZ",
+    "number": 570,
+    "title": "The Straw Hats Stunned! the New Fleet Admiral of the Navy!",
+    "slug": "the-straw-hats-stunned-the-new-fleet-admiral-of-the-navy",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ424",
+    "number": 571,
+    "title": "She Loves Sweets! Big Mam of the Four Emperors!",
+    "slug": "she-loves-sweets-big-mam-of-the-four-emperors",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 315
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "G14U4D5P8",
+    "number": 572,
+    "title": "Many Problems Lie Ahead! a Trap Awaiting in the New World!",
+    "slug": "many-problems-lie-ahead-a-trap-awaiting-in-the-new-world",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 287
+      },
+      "intro": {
+        "start": 13,
+        "end": 163
+      }
+    }
+  },
+  {
+    "id": "GN7UDE0JW",
+    "number": 573,
+    "title": "Finally Time to Go! Goodbye, Fish-Man Island!",
+    "slug": "finally-time-to-go-goodbye-fish-man-island",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GK9U3JWN4",
+    "number": 574,
+    "title": "To the New World! Heading for the Ultimate Sea!",
+    "slug": "to-the-new-world-heading-for-the-ultimate-sea",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 164,
+        "end": 275
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GEVUZM0Q9",
+    "number": 575,
+    "title": "Z's Ambition! Lily the Little Giant!",
+    "slug": "zs-ambition-lily-the-little-giant",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G7PU4E8D9",
+    "number": 576,
+    "title": "Z's Ambition! a Dark and Powerful Army!",
+    "slug": "zs-ambition-a-dark-and-powerful-army",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "recap": {
+        "start": 165,
+        "end": 257
+      },
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "G9DUEJ42G",
+    "number": 577,
+    "title": "Z's Ambition! A Great and Desperate Escape Plan!",
+    "slug": "zs-ambition-a-great-and-desperate-escape-plan",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      }
+    }
+  },
+  {
+    "id": "GX9UQX24J",
+    "number": 578,
+    "title": "Z's Ambition! Luffy vs. Shuzo!",
+    "slug": "zs-ambition-luffy-vs-shuzo",
+    "season": "Fish-Man Island (517-578)",
+    "segments": {
+      "intro": {
+        "start": 13,
+        "end": 162
+      },
+      "credits": {
+        "start": 1225,
+        "end": 1266
+      }
+    }
+  }
+]
