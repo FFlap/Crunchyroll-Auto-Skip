@@ -1,83 +1,130 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { clampDelay, normaliseSettings, saveSettings } from '../../src/domain/settings';
-import {
-  DEFAULT_SETTINGS,
-  DELAY_MAX,
-  DELAY_MIN,
-  DELAY_STEP,
-  SETTINGS_KEY,
-} from '../../src/domain/types';
-import type { SegmentKind, Settings } from '../../src/domain/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { resolveRules, setRules } from '../../src/domain/settings';
+import type { SeriesRef, SkipRules } from '../../src/domain/types';
+import { DelayControl, SegmentRows } from '../../src/ui/controls';
+import { seriesInFrontTab } from '../../src/ui/series-tabs';
+import { useSettings } from '../../src/ui/use-settings';
 
-const SEGMENTS: ReadonlyArray<{
-  kind: SegmentKind;
-  field: 'skipRecap' | 'skipIntro' | 'skipOutro';
-  name: string;
-}> = [
-  { kind: 'recap', field: 'skipRecap', name: 'Recap' },
-  { kind: 'intro', field: 'skipIntro', name: 'Intro' },
-  { kind: 'outro', field: 'skipOutro', name: 'Credits' },
-];
+type Scope = 'all' | 'show';
 
-type StorageArea = typeof browser.storage.local;
+const RETRY_MS = 400;
+const ATTEMPTS = 7;
+const DETECT_GRACE_MS = 250;
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function App() {
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const [loaded, setLoaded] = useState(false);
+  const { settings, loaded: haveSettings, update } = useSettings();
+  const [playing, setPlaying] = useState<SeriesRef | null>(null);
+  const [scope, setScope] = useState<Scope>('all');
+  const [asked, setAsked] = useState(false);
+  const chose = useRef(false);
 
   useEffect(() => {
     let alive = true;
-    const area = browser.storage.local as StorageArea;
-    void area.get(SETTINGS_KEY).then((stored) => {
-      if (!alive) return;
-      setSettings(normaliseSettings(stored[SETTINGS_KEY]));
-      setLoaded(true);
-    });
+    const grace = setTimeout(() => setAsked(true), DETECT_GRACE_MS);
+
+    void (async () => {
+      for (let attempt = 0; alive && attempt < ATTEMPTS; attempt += 1) {
+        const series = await seriesInFrontTab({ revive: attempt === 0 });
+        if (!alive) return;
+        if (series) setPlaying(series);
+        setAsked(true);
+        if (series) return;
+        await wait(RETRY_MS);
+      }
+    })();
+
     return () => {
       alive = false;
+      clearTimeout(grace);
     };
   }, []);
 
-  const patch = useCallback((next: Partial<Settings>) => {
-    setSettings((current) => {
-      const merged = normaliseSettings({ ...current, ...next });
-      void saveSettings(browser.storage.local as StorageArea, merged);
-      return merged;
-    });
+  const loaded = haveSettings && asked;
+
+  useEffect(() => {
+    if (!haveSettings || !playing || chose.current) return;
+    if (settings.shows[playing.id]) setScope('show');
+  }, [haveSettings, playing, settings]);
+
+  const editing = scope === 'show' ? playing : null;
+  const { rules, custom } = resolveRules(settings, editing?.id);
+  const defaults = resolveRules(settings, null).rules;
+
+  const patch = useCallback(
+    (next: Partial<SkipRules>) => update((current) => setRules(current, editing, next)),
+    [editing, update],
+  );
+
+  const choose = useCallback((next: Scope) => {
+    chose.current = true;
+    setScope(next);
   }, []);
 
   return (
     <main
       className="bg-ink text-paper"
-      data-idle={settings.enabled ? undefined : 'true'}
       style={{ opacity: loaded ? 1 : 0, transition: 'opacity 220ms var(--ease-out-quart)' }}
     >
-      <Header settings={settings} onToggle={(enabled) => patch({ enabled })} />
+      <Header />
+
+      {!settings.enabled && <Paused />}
 
       <div
         className="transition-opacity duration-200"
         style={{ opacity: settings.enabled ? 1 : 0.38 }}
-        aria-disabled={!settings.enabled}
+        aria-hidden={!settings.enabled}
+        inert={!settings.enabled}
       >
-        <Segments settings={settings} patch={patch} />
-        <Delay settings={settings} patch={patch} />
-      </div>
+        {playing && (
+          <ScopeRail
+            show={playing}
+            scope={scope}
+            custom={Boolean(settings.shows[playing.id])}
+            onScope={choose}
+          />
+        )}
 
+        <div
+          key={editing ? `show:${editing.id}` : 'all'}
+          className="scope-panel"
+          id="cras-scope-panel"
+          role={playing ? 'tabpanel' : undefined}
+          aria-labelledby={playing ? (editing ? 'cras-tab-show' : 'cras-tab-all') : undefined}
+        >
+          {editing && !custom && <ScopeNote />}
+
+          <SegmentRows
+            className={playing ? 'mt-3 border-t border-hairline-soft' : undefined}
+            rules={rules}
+            baseline={custom ? defaults : null}
+            scopeLabel={editing ? editing.title : null}
+            patch={patch}
+          />
+          <DelayControl
+            className="px-5 pt-4 pb-5"
+            rules={rules}
+            baseline={custom ? defaults : null}
+            scopeLabel={editing ? editing.title : null}
+            patch={patch}
+          />
+        </div>
+      </div>
     </main>
   );
 }
 
-function Header({
-  settings,
-  onToggle,
-}: {
-  settings: Settings;
-  onToggle: (enabled: boolean) => void;
-}) {
+function openSettings(): void {
+  void browser.runtime.openOptionsPage();
+  window.close();
+}
+
+function Header() {
   return (
     <header className="flex items-center gap-3 border-b border-hairline-soft px-5 py-4">
       <img
-        src="/icon/logo-no-bookmark.png"
+        src="/icon/128.png"
         alt=""
         width={26}
         height={26}
@@ -87,170 +134,101 @@ function Header({
       <h1 className="min-w-0 flex-1 text-[length:var(--text-title)] leading-none font-semibold tracking-[-0.021em]">
         Crunchyroll Auto Skip
       </h1>
-      <Rocker
-        checked={settings.enabled}
-        onChange={onToggle}
-        label={
-          settings.enabled
-            ? 'Turn Crunchyroll Auto Skip off'
-            : 'Turn Crunchyroll Auto Skip on'
-        }
-      />
+      <button type="button" className="icon-button" aria-label="Open settings" onClick={openSettings}>
+        <SlidersIcon />
+      </button>
     </header>
   );
 }
 
-function Segments({
-  settings,
-  patch,
-}: {
-  settings: Settings;
-  patch: (next: Partial<Settings>) => void;
-}) {
+function SlidersIcon() {
   return (
-    <ul aria-label="Segments" className="border-t border-hairline-soft">
-      {SEGMENTS.map((segment) => (
-        <li
-          key={segment.kind}
-          className="flex items-center justify-between gap-3 border-b border-hairline-soft px-5 py-3.5"
-        >
-          <span className="text-[length:var(--text-item)] leading-none tracking-[-0.012em]">
-            {segment.name}
-          </span>
-          <Rocker
-            checked={settings[segment.field]}
-            disabled={!settings.enabled}
-            onChange={(value) => patch({ [segment.field]: value } as Partial<Settings>)}
-            label={`Skip the ${segment.name.toLowerCase()}`}
-          />
-        </li>
-      ))}
-    </ul>
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none">
+      <path d="M1 5.5h16M1 12.5h16" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M6 2.5v6M12.5 9.5v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
   );
 }
 
-function Delay({
-  settings,
-  patch,
-}: {
-  settings: Settings;
-  patch: (next: Partial<Settings>) => void;
-}) {
-  const { delaySeconds } = settings;
-  const pct = (delaySeconds - DELAY_MIN) / (DELAY_MAX - DELAY_MIN);
-  const instant = delaySeconds === 0;
-
+function Paused() {
   return (
-    <section aria-label="Delay" className="px-5 pt-4 pb-5">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="legend">Wait</h2>
-        <output
-          className="readout text-[length:var(--text-item)] leading-none"
-          style={{ color: instant ? 'var(--color-paper-dim)' : 'var(--color-signal)' }}
-        >
-          {instant ? 'Instant' : `${delaySeconds.toFixed(1)}s`}
-        </output>
-      </div>
-
-      <input
-        type="range"
-        className="scrubber mt-3.5"
-        min={DELAY_MIN}
-        max={DELAY_MAX}
-        step={DELAY_STEP}
-        value={delaySeconds}
-        aria-label="Seconds to wait before skipping"
-        aria-valuetext={instant ? 'Skip instantly' : `${delaySeconds.toFixed(1)} seconds`}
-        style={{ '--pct': String(pct) } as React.CSSProperties}
-        onChange={(event) => patch({ delaySeconds: clampDelay(event.target.valueAsNumber) })}
-      />
-
-      <PreviewPill delaySeconds={delaySeconds} className="mt-5" />
-    </section>
+    <p className="flex items-center gap-2 border-b border-hairline-soft bg-ink-sunken px-5 py-3 text-[length:var(--text-note)] leading-none">
+      <span className="dot" aria-hidden="true" />
+      <span className="text-paper-dim">Off everywhere.</span>
+      <button type="button" className="ghost ml-auto" onClick={openSettings}>
+        Turn back on
+      </button>
+    </p>
   );
 }
 
-function PreviewPill({ delaySeconds, className }: { delaySeconds: number; className?: string }) {
-  const [progress, setProgress] = useState(0);
-  const [firing, setFiring] = useState(false);
-  const frame = useRef(0);
-
-  // Keep short delays visible in the preview.
-  const durationMs = useMemo(() => Math.max(600, delaySeconds * 1000), [delaySeconds]);
-  const instant = delaySeconds === 0;
-  const HOLD_MS = 1100;
-
-  useEffect(() => {
-    if (instant) {
-      setProgress(1);
-      setFiring(true);
-      return;
-    }
-
-    setFiring(false);
-    setProgress(0);
-    const start = performance.now();
-    const cycle = durationMs + HOLD_MS;
-
-    const step = (now: number) => {
-      const elapsed = (now - start) % cycle;
-      const counting = elapsed < durationMs;
-      setProgress(counting ? elapsed / durationMs : 1);
-      setFiring(!counting);
-      frame.current = requestAnimationFrame(step);
-    };
-    frame.current = requestAnimationFrame(step);
-
-    return () => cancelAnimationFrame(frame.current);
-  }, [durationMs, instant]);
-
-  const remaining = Math.max(0, Math.ceil((delaySeconds * (1 - progress)) * 10) / 10);
-  const label = firing ? (instant ? 'Intro skipped' : 'Skipping') : 'Cancel Skip';
-  const readout = firing ? '' : `${remaining.toFixed(1)}s`;
+function ScopeRail({
+  show,
+  scope,
+  custom,
+  onScope,
+}: {
+  show: SeriesRef;
+  scope: Scope;
+  custom: boolean;
+  onScope: (scope: Scope) => void;
+}) {
+  const move = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowRight') onScope('show');
+    else if (event.key === 'ArrowLeft') onScope('all');
+    else return;
+    event.preventDefault();
+    const next = event.currentTarget.querySelector<HTMLButtonElement>(
+      `#cras-tab-${event.key === 'ArrowRight' ? 'show' : 'all'}`,
+    );
+    next?.focus();
+  };
 
   return (
-    <div
-      className={`pill ${className ?? ''}`}
-      style={{ '--progress': String(progress) } as React.CSSProperties}
-      aria-hidden="true"
-    >
-      <div className="pill-body">
-        <span className="pill-fill" />
-        <span className="pill-layer" data-role="base">
-          <span className="pill-label">{label}</span>
-          <span className="pill-readout">{readout}</span>
-        </span>
-        <span className="pill-layer" data-role="invert">
-          <span className="pill-label">{label}</span>
-          <span className="pill-readout">{readout}</span>
-        </span>
+    <div className="px-5 pt-4 pb-1">
+      <div
+        role="tablist"
+        aria-label="Which series these rules apply to"
+        className="rail"
+        data-scope={scope}
+        onKeyDown={move}
+      >
+        <span className="rail-indicator" aria-hidden="true" />
+        <button
+          type="button"
+          role="tab"
+          id="cras-tab-all"
+          aria-selected={scope === 'all'}
+          aria-controls="cras-scope-panel"
+          tabIndex={scope === 'all' ? 0 : -1}
+          className="rail-tab"
+          onClick={() => onScope('all')}
+        >
+          All Series
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="cras-tab-show"
+          aria-selected={scope === 'show'}
+          aria-controls="cras-scope-panel"
+          tabIndex={scope === 'show' ? 0 : -1}
+          className="rail-tab"
+          title={show.title}
+          onClick={() => onScope('show')}
+        >
+          <span className="truncate">{show.title}</span>
+          {custom && <span className="dot" aria-hidden="true" />}
+        </button>
       </div>
     </div>
   );
 }
 
-function Rocker({
-  checked,
-  onChange,
-  label,
-  disabled,
-}: {
-  checked: boolean;
-  onChange: (value: boolean) => void;
-  label: string;
-  disabled?: boolean;
-}) {
+function ScopeNote() {
   return (
-    <label className="relative inline-flex shrink-0 cursor-pointer">
-      <input
-        type="checkbox"
-        className="rocker-input absolute inset-0 size-full cursor-pointer opacity-0"
-        checked={checked}
-        disabled={disabled}
-        aria-label={label}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      <span className="rocker" aria-hidden="true" />
-    </label>
+    <p className="px-5 pt-2.5 pb-0.5 text-[length:var(--text-note)] leading-none text-paper-faint">
+      Same as All Series until you change it.
+    </p>
   );
 }

@@ -47,13 +47,22 @@ async function waitForProfile({ timeoutMs = 30000 } = {}) {
   for (const lock of ['SingletonLock', 'SingletonCookie', 'SingletonSocket']) {
     try {
       rmSync(path.join(PROFILE_DIR, lock), { force: true });
-    } catch {
-      /* nothing to clear */
-    }
+    } catch {}
   }
 }
 
-export async function launch({ headless = false } = {}) {
+async function loadUnpacked() {
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${CDP_PORT}`);
+  try {
+    const session = await browser.newBrowserCDPSession();
+    const { id } = await session.send('Extensions.loadUnpacked', { path: EXTENSION_DIR });
+    return id;
+  } finally {
+    await browser.close();
+  }
+}
+
+export async function launch({ headless = false, install = true } = {}) {
   await waitForProfile();
   const cdmSource = path.join(
     process.env.HOME ?? '',
@@ -91,16 +100,11 @@ export async function launch({ headless = false } = {}) {
     throw new Error(`No build at ${EXTENSION_DIR}. Run \`npm run build\` first.`);
   }
 
-  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${CDP_PORT}`);
-  let id;
-  try {
-    const session = await browser.newBrowserCDPSession();
-    ({ id } = await session.send('Extensions.loadUnpacked', { path: EXTENSION_DIR }));
-  } finally {
-    await browser.close();
-  }
-
-  return { context, extensionId: id };
+  return {
+    context,
+    extensionId: install ? await loadUnpacked() : null,
+    install: loadUnpacked,
+  };
 }
 
 export async function assertExtensionLoaded(context, id) {
@@ -157,7 +161,16 @@ async function dismissConsent(page) {
   }
 }
 
+async function dismissProfilePicker(page, name = 'test') {
+  const tile = page.locator('[data-t="profile-button"]').filter({ hasText: name }).first();
+  if (!(await tile.isVisible().catch(() => false))) return false;
+  await tile.click({ timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(3000);
+  return true;
+}
+
 export async function pickProfile(page, name) {
+  if (await dismissProfilePicker(page, name)) return true;
   const tile = page.locator(`text="${name}"`).last();
   if (await tile.isVisible().catch(() => false)) {
     await tile.click().catch(() => {});
@@ -207,14 +220,17 @@ function playerError(page) {
   });
 }
 
-export async function openEpisode(page, url, { attempts = 6 } = {}) {
+export async function openEpisode(page, url, { attempts = 6, profile = 'test' } = {}) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1500);
+  await dismissProfilePicker(page, profile);
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
       await waitForPlayer(page, 25000);
       return;
     } catch {
+      if (await dismissProfilePicker(page, profile)) continue;
       const error = await playerError(page).catch(() => null);
       if (attempt === attempts) {
         throw new Error(`Player never started (${error?.code ?? 'no error overlay'}) at ${url}`);
@@ -253,36 +269,42 @@ async function seekViaTimeline(page, seconds) {
   return true;
 }
 
-export async function playFrom(page, seconds, { timeout = 30000 } = {}) {
-  const kick = (target) =>
-    page.evaluate(async (t) => {
-      const video = document.querySelector('video');
-      if (!video) return;
-      video.muted = true;
-      if (t !== null) video.currentTime = t;
-      await video.play().catch(() => {});
-    }, target);
+const currentTime = (page) =>
+  page.evaluate(() => document.querySelector('video')?.currentTime ?? -1);
 
-  await kick(seconds);
+const resume = (page) =>
+  page.evaluate(() => {
+    const video = document.querySelector('video');
+    if (!video) return;
+    video.muted = true;
+    void video.play().catch(() => {});
+  });
 
-  const sample = () => page.evaluate(() => document.querySelector('video')?.currentTime ?? -1);
-  let last = await sample();
+export async function playFrom(page, seconds, { timeout = 40000, tolerance = 8 } = {}) {
   const deadline = Date.now() + timeout;
-  let usedTimeline = false;
+  let attempt = 0;
 
   while (Date.now() < deadline) {
-    await new Promise((r) => setTimeout(r, 500));
-    const now = await sample();
-    if (now > last + 0.05) return;
-    last = now;
-
-    if (!usedTimeline) {
-      usedTimeline = true;
-      if (await seekViaTimeline(page, seconds)) continue;
+    const before = await currentTime(page);
+    if (seconds !== null && Math.abs(before - seconds) > tolerance) {
+      const seeked = attempt === 0 && (await seekViaTimeline(page, seconds));
+      if (!seeked) {
+        await page.evaluate((target) => {
+          const video = document.querySelector('video');
+          if (video) video.currentTime = target;
+        }, seconds);
+        await page.waitForTimeout(800);
+      }
     }
-    await kick(null);
+    await resume(page);
+
+    const from = await currentTime(page);
+    await page.waitForTimeout(900);
+    const to = await currentTime(page);
+    if (to > from + 0.05 && (seconds === null || to >= seconds - tolerance)) return;
+    attempt += 1;
   }
-  throw new Error(`Video never resumed playing after seeking to ${seconds}s`);
+  throw new Error(`Video never resumed playing near ${seconds}s`);
 }
 
 export function overlayState(page) {
@@ -339,4 +361,98 @@ export async function waitFor(fn, { timeout = 20000, interval = 100, label = 'co
     await new Promise((r) => setTimeout(r, interval));
   }
   throw new Error(`Timed out waiting for ${label}. Last value: ${JSON.stringify(last)}`);
+}
+
+export const SERIES_MESSAGE = 'crunchyroll-auto-skip:series';
+
+export const DEFAULT_SETTINGS = {
+  enabled: true,
+  skipRecap: true,
+  skipIntro: true,
+  skipOutro: true,
+  delaySeconds: 3,
+  shows: {},
+};
+
+export const showRules = (title, rules = {}, updatedAt = 10) => ({
+  skipRecap: true,
+  skipIntro: true,
+  skipOutro: true,
+  delaySeconds: 3,
+  ...rules,
+  title,
+  updatedAt,
+});
+
+export const readSettings = (page) =>
+  page.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+
+export const writeSettings = (page, settings) =>
+  page.evaluate(async (value) => chrome.storage.local.set({ settings: value }), settings);
+
+export function stubCrunchyrollTabs(page, series) {
+  return page.addInitScript((shows) => {
+    chrome.tabs.query = async () => shows.map((_, index) => ({ id: index + 1 }));
+    chrome.tabs.sendMessage = async (tabId) => shows[tabId - 1] ?? null;
+  }, series);
+}
+
+export function clickToggle(page, name, { timeout = 5000 } = {}) {
+  return page
+    .locator(`input[aria-label="${name}"]`)
+    .locator('xpath=following-sibling::span[@class="rocker"]')
+    .click({ timeout });
+}
+
+export function askSeries(extensionPage) {
+  return extensionPage.evaluate(async (message) => {
+    const [tab] = await chrome.tabs.query({ url: 'https://*.crunchyroll.com/*' });
+    if (!tab) return { error: 'no crunchyroll tab' };
+    try {
+      return { reply: await chrome.tabs.sendMessage(tab.id, { type: message }, { frameId: 0 }) };
+    } catch (error) {
+      return { error: String(error).slice(0, 120) };
+    }
+  }, SERIES_MESSAGE);
+}
+
+export async function runCases(cases, { label, page, filter = '', pause = 0, shots } = {}) {
+  const results = [];
+  const shot = async () => {
+    const target = typeof page === 'function' ? page() : page;
+    if (!shots || !target || target.isClosed()) return;
+    await target.screenshot({ path: `e2e/${shots}-${results.length}.png` }).catch(() => {});
+  };
+
+  console.log(`[${label}] ${cases.length} cases`);
+  let first = true;
+  for (const testCase of cases) {
+    if (filter && !testCase.name.includes(filter)) continue;
+    if (!first && pause) {
+      const target = typeof page === 'function' ? page() : page;
+      await target.waitForTimeout(pause);
+    }
+    first = false;
+
+    const started = Date.now();
+    process.stdout.write(`\n▶ ${testCase.name}\n`);
+    try {
+      await testCase.fn();
+      results.push({ name: testCase.name, ok: true });
+      console.log(`  ✓ passed (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+    } catch (error) {
+      results.push({ name: testCase.name, ok: false, error: String(error).slice(0, 300) });
+      console.log(`  ✗ FAILED: ${String(error).split('\n')[0]}`);
+      await shot();
+    }
+  }
+
+  console.log(`\n${'='.repeat(64)}`);
+  for (const r of results) {
+    console.log(`${r.ok ? '✓' : '✗'} ${r.name}${r.ok ? '' : `\n    ${r.error}`}`);
+  }
+  const passed = results.filter((r) => r.ok).length;
+  console.log(`${passed}/${results.length} passed`);
+  process.exitCode = passed === results.length ? 0 : 1;
+  return results;
 }

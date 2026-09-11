@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_SETTINGS } from '../domain/types';
-import type { Settings } from '../domain/types';
+import type { SeriesRef, Settings } from '../domain/types';
 import { SkipController } from './controller';
 import { SKIPPED_COOLDOWN_MS } from '../domain/scheduler';
 import type { VisibilityProbe } from './scanner';
@@ -48,7 +48,7 @@ async function advance(ms: number): Promise<void> {
   }
 }
 
-function build(settings: Partial<Settings> = {}) {
+function build(settings: Partial<Settings> = {}, series: SeriesRef | null = null) {
   document.body.innerHTML = PLAYER_HTML;
   const button = document.getElementById('skip') as HTMLButtonElement;
   const video = document.getElementById('video') as HTMLVideoElement;
@@ -80,6 +80,7 @@ function build(settings: Partial<Settings> = {}) {
   const controller = new SkipController({
     doc: document,
     settings: { ...DEFAULT_SETTINGS, ...settings },
+    series,
     now: () => clock,
     visibility: opacityVisibility,
   });
@@ -516,6 +517,85 @@ describe('SkipController: segment toggles', () => {
     rig.show(label);
     await advance(1300);
     expect(rig.clicks).toEqual([label]);
+    rig.controller.stop();
+  });
+});
+
+describe('SkipController: rules set for one show', () => {
+  const ONE_PIECE: SeriesRef = { id: 'GRMG8ZQZR', title: 'One Piece' };
+  const FRIEREN: SeriesRef = { id: 'GZJH3DJEJ', title: 'Frieren: Beyond Journey’s End' };
+
+  const withShow = (id: string, rules: Partial<Settings>): Partial<Settings> => ({
+    shows: {
+      [id]: {
+        skipRecap: true,
+        skipIntro: true,
+        skipOutro: true,
+        delaySeconds: DEFAULT_SETTINGS.delaySeconds,
+        ...rules,
+        title: 'Show',
+        updatedAt: 1,
+      },
+    },
+  });
+
+  it("runs the show's own rules in place of the defaults", async () => {
+    const rig = build(
+      { delaySeconds: 1, ...withShow(ONE_PIECE.id, { skipIntro: false }) },
+      ONE_PIECE,
+    );
+    rig.show('Skip Intro');
+    await advance(3000);
+    expect(rig.clicks).toEqual([]);
+    rig.controller.stop();
+  });
+
+  it('leaves every other show on the defaults', async () => {
+    const rig = build(
+      { delaySeconds: 1, ...withShow(ONE_PIECE.id, { skipIntro: false }) },
+      FRIEREN,
+    );
+    rig.show('Skip Intro');
+    await advance(1300);
+    expect(rig.clicks).toEqual(['Skip Intro']);
+    rig.controller.stop();
+  });
+
+  it('picks up the new rules when the page moves to another show', async () => {
+    const rig = build(
+      { delaySeconds: 1, ...withShow(ONE_PIECE.id, { skipIntro: false }) },
+      FRIEREN,
+    );
+    rig.controller.setSeries(ONE_PIECE);
+    rig.show('Skip Intro');
+    await advance(3000);
+    expect(rig.clicks).toEqual([]);
+
+    rig.controller.setSeries(FRIEREN);
+    await advance(1300);
+    expect(rig.clicks).toEqual(['Skip Intro']);
+    rig.controller.stop();
+  });
+
+  it('honours a delay that only this show uses', async () => {
+    const rig = build(
+      { delaySeconds: 8, ...withShow(ONE_PIECE.id, { delaySeconds: 0 }) },
+      ONE_PIECE,
+    );
+    rig.show('Skip Intro');
+    await advance(400);
+    expect(rig.clicks).toEqual(['Skip Intro']);
+    rig.controller.stop();
+  });
+
+  it('still obeys the master switch on a show with its own rules', async () => {
+    const rig = build(
+      { enabled: false, delaySeconds: 1, ...withShow(ONE_PIECE.id, { skipIntro: true }) },
+      ONE_PIECE,
+    );
+    rig.show('Skip Intro');
+    await advance(3000);
+    expect(rig.clicks).toEqual([]);
     rig.controller.stop();
   });
 });

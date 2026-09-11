@@ -10,7 +10,7 @@ export default defineConfig({
     name: 'Crunchyroll Auto Skip',
     description: 'Automatically skips recaps, intros, and credits on Crunchyroll.',
     version: '1.0.0',
-    permissions: ['storage'],
+    permissions: ['storage', 'scripting'],
     host_permissions: ['https://*.crunchyroll.com/*'],
     content_security_policy: {
       extension_pages:

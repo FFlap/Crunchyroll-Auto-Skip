@@ -1,0 +1,58 @@
+[
+  {
+    "seriesId": "GRMG8ZQZR",
+    "seriesTitle": "One Piece",
+    "episodes": [
+      {
+        "id": "G4VUQ9WMZ",
+        "number": 515,
+        "slug": "i-will-get-much-much-stronger-zoros-pledge-to-his-captain",
+        "segments": {
+          "intro": {
+            "start": 165,
+            "end": 213
+          }
+        }
+      },
+      {
+        "id": "G9DUEJ95Q",
+        "number": 517,
+        "slug": "the-beginning-of-the-new-chapter-the-straw-hats-reunited",
+        "segments": {
+          "intro": {
+            "start": 199,
+            "end": 322
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seriesId": "GDKHZEJ0K",
+    "seriesTitle": "Solo Leveling",
+    "episodes": [
+      {
+        "id": "G0DUNKQK7",
+        "number": 2,
+        "slug": "if-i-had-one-more-chance",
+        "segments": {
+          "intro": {
+            "start": 133,
+            "end": 217
+          }
+        }
+      },
+      {
+        "id": "GQJUG3DK3",
+        "number": 3,
+        "slug": "its-like-a-game",
+        "segments": {
+          "intro": {
+            "start": 83,
+            "end": 167
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
 import { isSegmentEnabled } from './classify';
-import type { SegmentKind, Settings, Sighting, TickResult } from './types';
+import type { ActiveRules, SegmentKind, Sighting, TickResult } from './types';
 
 export const RETRY_AFTER_MS = 500;
 export const MAX_ATTEMPTS = 3;
@@ -27,16 +27,15 @@ interface ClickRecord {
 
 const EMPTY: TickResult = { click: null, view: null };
 
-/** Pure state machine for countdowns, cancellation, and click retries. */
 export class SkipScheduler {
-  private settings: Settings;
+  private settings: ActiveRules;
   private pending: Pending | null = null;
   private cancelled = new Set<string>();
   private cancelledKinds = new Set<SegmentKind>();
   private skippedKinds = new Map<SegmentKind, SkipRecord>();
   private clicks = new Map<string, ClickRecord>();
 
-  constructor(settings: Settings) {
+  constructor(settings: ActiveRules) {
     this.settings = settings;
   }
 
@@ -44,7 +43,7 @@ export class SkipScheduler {
     return Math.max(0, this.settings.delaySeconds) * 1000;
   }
 
-  updateSettings(settings: Settings): void {
+  updateSettings(settings: ActiveRules): void {
     this.settings = settings;
     if (this.pending) {
       this.pending.fireAt = this.pending.armedAt + this.delayMs;
@@ -55,7 +54,6 @@ export class SkipScheduler {
     this.pending = null;
   }
 
-  /** Cancels every appearance of this segment until the episode changes. */
   cancel(key: string, kind?: SegmentKind): void {
     this.cancelled.add(key);
     this.remember(this.cancelled);
@@ -87,7 +85,6 @@ export class SkipScheduler {
       return EMPTY;
     }
 
-    // Retry only visible controls; hidden controls can retain stale labels.
     for (const sighting of sightings) {
       if (!sighting.visible) continue;
       const record = this.clicks.get(sighting.key);
@@ -113,7 +110,6 @@ export class SkipScheduler {
       };
     }
 
-    // A live countdown survives the native control fading out.
     if (this.pending) {
       const still = sightings.find((s) => s.key === this.pending!.key);
       const valid =
@@ -123,7 +119,6 @@ export class SkipScheduler {
       if (!valid) this.pending = null;
     }
 
-    // Only visible controls have a trustworthy current label.
     if (!this.pending && playing) {
       const next = sightings.find(
         (s) =>
@@ -189,7 +184,6 @@ export class SkipScheduler {
     return this.cancelled.has(sighting.key) || this.cancelledKinds.has(sighting.kind);
   }
 
-  /** Keeps a skipped segment retired unless the viewer scrubs back into it. */
   private isRetired(sighting: Sighting, now: number, videoTime?: number): boolean {
     const record = this.skippedKinds.get(sighting.kind);
     if (!record) return false;

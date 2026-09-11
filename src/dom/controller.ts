@@ -1,5 +1,6 @@
 import { SkipScheduler } from '../domain/scheduler';
-import type { SegmentKind, Settings, Sighting } from '../domain/types';
+import { activeRules } from '../domain/settings';
+import type { SeriesRef, SegmentKind, Settings, Sighting } from '../domain/types';
 import { SkipOverlay } from '../ui/overlay';
 import type { OverlayRect } from '../ui/overlay';
 import { keepControlsAwake, pressElement } from './click';
@@ -17,11 +18,11 @@ const WAKE_SETTLE_MS = 220;
 interface ControllerDeps {
   doc: Document;
   settings: Settings;
+  series?: SeriesRef | null;
   now?(): number;
   visibility?: VisibilityProbe;
 }
 
-/** Coordinates scanning, scheduling, and the player overlay. */
 export class SkipController {
   private scanner: SkipScanner;
   private scheduler: SkipScheduler;
@@ -43,6 +44,7 @@ export class SkipController {
   private readonly visible: VisibilityProbe;
   private videos = new WeakSet<HTMLVideoElement>();
   private stopped = false;
+  private seriesId: string | null;
 
   private readonly now: () => number;
 
@@ -50,7 +52,8 @@ export class SkipController {
     this.now = deps.now ?? (() => Date.now());
     this.visible = deps.visibility ?? domVisibility;
     this.scanner = new SkipScanner(this.visible);
-    this.scheduler = new SkipScheduler(deps.settings);
+    this.seriesId = deps.series?.id ?? null;
+    this.scheduler = new SkipScheduler(activeRules(deps.settings, this.seriesId));
     this.lastUrl = deps.doc.defaultView?.location.href ?? '';
   }
 
@@ -86,8 +89,19 @@ export class SkipController {
 
   updateSettings(settings: Settings): void {
     this.deps.settings = settings;
-    this.scheduler.updateSettings(settings);
-    this.pump();
+    this.applyRules();
+  }
+
+  setSeries(series: SeriesRef | null): void {
+    const id = series?.id ?? null;
+    if (id === this.seriesId) return;
+    this.seriesId = id;
+    this.applyRules();
+  }
+
+  private applyRules(): void {
+    this.scheduler.updateSettings(activeRules(this.deps.settings, this.seriesId));
+    if (this.scheduler.peek()) this.pump();
   }
 
   private schedulePump(): void {
@@ -96,7 +110,6 @@ export class SkipController {
     this.debounce = setTimeout(() => this.pump(), MUTATION_DEBOUNCE_MS);
   }
 
-  /** Clears episode state after navigation or an in-place stream swap. */
   private detectEpisodeChange(): void {
     const view = this.deps.doc.defaultView;
     const href = view?.location.href ?? '';
@@ -117,7 +130,6 @@ export class SkipController {
   }
 
   private handleSeek = (event: Event): void => {
-    // A meaningful seek confirms that our press worked.
     const pressed = this.pressedKind;
     if (pressed && this.now() - this.pressedAt <= PRESS_SETTLED_MS) {
       const video = event.target as HTMLVideoElement | null;
@@ -162,7 +174,6 @@ export class SkipController {
     const videoTime = video?.currentTime;
     const result = this.scheduler.tick(sightings, this.now(), videoTime, isPlaying(video));
 
-    // Mask before fade-in and briefly retain the mask after a press.
     const ours = this.hits.find((hit) => this.scheduler.isHandling(hit, this.now(), videoTime));
     const fadingAfterPress =
       this.masked !== null && this.now() - this.pressedAt < MASK_HOLD_AFTER_PRESS_MS;
@@ -223,7 +234,6 @@ export class SkipController {
     keepControlsAwake(target);
   }
 
-  /** Clips the native control without changing the visibility signals we scan. */
   private mask(el: HTMLElement): void {
     if (this.masked === el) return;
     this.unmask();
@@ -255,7 +265,6 @@ export class SkipController {
     }, WAKE_SETTLE_MS);
   }
 
-  /** Repaints countdown progress between scanner heartbeats. */
   private syncRaf(): void {
     const counting = this.scheduler.peek() !== null;
     if (counting && !this.raf) {
