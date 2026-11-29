@@ -3,7 +3,7 @@ import { clampDelay } from '../domain/settings';
 import { DELAY_MAX, DELAY_MIN, DELAY_STEP } from '../domain/types';
 import type { SkipRules } from '../domain/types';
 
-type SegmentField = 'skipRecap' | 'skipIntro' | 'skipOutro';
+type SegmentField = 'skipRecap' | 'skipIntro' | 'skipOutro' | 'skipPreview' | 'skipPromo';
 
 const HOLD_MS = 1100;
 
@@ -11,6 +11,8 @@ const SEGMENTS: ReadonlyArray<{ field: SegmentField; name: string }> = [
   { field: 'skipRecap', name: 'Recap' },
   { field: 'skipIntro', name: 'Intro' },
   { field: 'skipOutro', name: 'Credits' },
+  { field: 'skipPreview', name: 'Preview' },
+  { field: 'skipPromo', name: 'Ad' },
 ];
 
 export function Rocker({
@@ -70,6 +72,20 @@ export function SegmentRows({
           </li>
         );
       })}
+      <li className="rule-row rule-row--sub" data-off={rules.skipPromo ? undefined : 'true'}>
+        <span className="rule-name">Skip ads instantly</span>
+        {baseline && baseline.promoInstant !== rules.promoInstant && (
+          <span className="dot" title="Different from All Series" />
+        )}
+        <Rocker
+          className="ml-auto"
+          checked={rules.promoInstant}
+          onChange={(value) => patch({ promoInstant: value })}
+          label={
+            scopeLabel ? `Skip ads instantly on ${scopeLabel}` : 'Skip ads instantly, without waiting'
+          }
+        />
+      </li>
     </ul>
   );
 }

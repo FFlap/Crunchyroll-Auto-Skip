@@ -7,7 +7,8 @@ import type { VisibilityProbe } from './scanner';
 
 const PLAYER_HTML = `
 <div class="video-player-wrapper">
-  <div class="player-container" aria-label="Video Player">
+  <div class="player-container" id="player-container" aria-label="Video Player">
+    <video id="video"></video>
     <div>
       <div class="katamariDesktop">
         <div data-testid="player-controls-root">
@@ -22,7 +23,6 @@ const PLAYER_HTML = `
     </div>
   </div>
 </div>
-<video id="video"></video>
 `;
 
 const opacityVisibility: VisibilityProbe = (el) => {
@@ -504,6 +504,8 @@ describe('SkipController: segment toggles', () => {
     ['Skip Recap', 'skipRecap'],
     ['Skip Intro', 'skipIntro'],
     ['Skip Credits', 'skipOutro'],
+    ['Skip Preview', 'skipPreview'],
+    ['Skip', 'skipPromo'],
   ] as const)('leaves %s alone when %s is off', async (label, field) => {
     const rig = build({ delaySeconds: 1, [field]: false });
     rig.show(label);
@@ -512,11 +514,57 @@ describe('SkipController: segment toggles', () => {
     rig.controller.stop();
   });
 
-  it.each(['Skip Recap', 'Skip Intro', 'Skip Credits'])('skips %s when its toggle is on', async (label) => {
+  it.each(['Skip Recap', 'Skip Intro', 'Skip Credits', 'Skip Preview'])('skips %s when its toggle is on', async (label) => {
     const rig = build({ delaySeconds: 1 });
     rig.show(label);
     await advance(1300);
     expect(rig.clicks).toEqual([label]);
+    rig.controller.stop();
+  });
+
+  it('skips a finale promo at once and still counts down the real intro after it', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.show('Skip');
+    await advance(200);
+    expect(rig.clicks).toEqual(['Skip']);
+    rig.endSegment();
+    await advance(2000);
+
+    rig.show('Skip Intro');
+    await advance(1000);
+    expect(rig.clicks).toEqual(['Skip']);
+    await advance(2500);
+    expect(rig.clicks).toEqual(['Skip', 'Skip Intro']);
+    rig.controller.stop();
+  });
+
+  it('undoes a promo skip that would rewind playback, and does not press it again', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.video.currentTime = 48;
+    rig.show('Skip');
+    await advance(200);
+    expect(rig.clicks).toEqual(['Skip']);
+
+    // Crunchyroll flashed the promo pill on load past the promo; its skip goes back to 18s.
+    rig.video.currentTime = 18;
+    rig.video.dispatchEvent(new Event('seeked'));
+    expect(rig.video.currentTime).toBe(48);
+
+    rig.hide();
+    await advance(1500);
+    rig.show('Skip');
+    await advance(1500);
+    expect(rig.clicks).toEqual(['Skip']);
+    rig.controller.stop();
+  });
+
+  it('counts the promo down like any other skip when instant ad skipping is off', async () => {
+    const rig = build({ delaySeconds: 2, promoInstant: false });
+    rig.show('Skip');
+    await advance(1000);
+    expect(rig.clicks).toEqual([]);
+    await advance(1500);
+    expect(rig.clicks).toEqual(['Skip']);
     rig.controller.stop();
   });
 });
@@ -531,6 +579,9 @@ describe('SkipController: rules set for one show', () => {
         skipRecap: true,
         skipIntro: true,
         skipOutro: true,
+        skipPreview: true,
+        skipPromo: true,
+        promoInstant: true,
         delaySeconds: DEFAULT_SETTINGS.delaySeconds,
         ...rules,
         title: 'Show',

@@ -47,6 +47,9 @@ function normaliseRules(raw: unknown, base: SkipRules): SkipRules {
     skipRecap: bool(value.skipRecap, base.skipRecap),
     skipIntro: bool(value.skipIntro, base.skipIntro),
     skipOutro: bool(value.skipOutro, base.skipOutro),
+    skipPreview: bool(value.skipPreview, base.skipPreview),
+    skipPromo: bool(value.skipPromo, base.skipPromo),
+    promoInstant: bool(value.promoInstant, base.promoInstant),
     delaySeconds: value.delaySeconds === undefined ? base.delaySeconds : clampDelay(value.delaySeconds),
   };
 }
@@ -100,8 +103,8 @@ export function resolveRules(
     const { title: _title, updatedAt: _updatedAt, ...rules } = show;
     return { rules, custom: true };
   }
-  const { skipRecap, skipIntro, skipOutro, delaySeconds } = settings;
-  return { rules: { skipRecap, skipIntro, skipOutro, delaySeconds }, custom: false };
+  const { enabled: _enabled, shows: _shows, ...rules } = settings;
+  return { rules, custom: false };
 }
 
 export function activeRules(settings: Settings, seriesId?: string | null): ActiveRules {

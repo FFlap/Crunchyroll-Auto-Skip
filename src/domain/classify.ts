@@ -1,4 +1,4 @@
-import type { SegmentKind } from './types';
+import type { SegmentKind, SkipRules } from './types';
 
 const NORMALISE = /[\s_\-.]+/g;
 const CAMEL_BOUNDARY = /([a-z0-9])([A-Z])/g;
@@ -23,9 +23,11 @@ const PATTERNS: ReadonlyArray<readonly [SegmentKind, RegExp]> = [
   ['recap', /\brecap\b|previously on|\bpreviously\b|\bresumen\b/],
   ['intro', /\bintro(duction)?\b|\bopening\b|\bop\b|\ba?bertura\b/],
   ['outro', /\boutro\b|\bending\b|\bed\b|\bcredits\b|\bcreditos\b|\bcréditos\b/],
+  ['preview', /\bpreview\b|\bnext time\b|\bavance\b|\bpr[ée]via\b|\bvorschau\b|\baperçu\b|予告/],
 ];
 
 const SKIP_VERB = /\bskip\b|\bsaltar\b|\bpular\b|\bpasser\b|\büberspringen\b|überspringen|スキップ/;
+const SKIP_VERBS = new RegExp(SKIP_VERB.source, 'g');
 
 export function classifyLabel(raw: string | null | undefined): SegmentKind | null {
   const label = normaliseLabel(raw);
@@ -36,11 +38,20 @@ export function classifyLabel(raw: string | null | undefined): SegmentKind | nul
   for (const [kind, pattern] of PATTERNS) {
     if (pattern.test(label)) return kind;
   }
+  // Crunchyroll labels its in-player promos with a bare "Skip".
+  if (label.replace(SKIP_VERBS, '').trim() === '') return 'promo';
   return null;
 }
 
-/** Falls back to class and test-id tokens when the accessible label is empty. */
-export function classifyTokens(tokens: readonly (string | null | undefined)[]): SegmentKind | null {
+/**
+ * Falls back to class and test-id tokens for empty or translated labels. A label the
+ * classifier rejects wins, because the player reuses one "skip-intro" icon on every pill.
+ */
+export function classifyTokens(
+  tokens: readonly (string | null | undefined)[],
+  label = '',
+): SegmentKind | null {
+  if (SKIP_VERB.test(normaliseLabel(label))) return null;
   const joined = normaliseLabel(tokens.filter(Boolean).join(' '));
   if (!joined) return null;
   if (!/\bskip\b/.test(joined)) return null;
@@ -55,7 +66,7 @@ export function classifyTokens(tokens: readonly (string | null | undefined)[]): 
 
 export function isSegmentEnabled(
   kind: SegmentKind,
-  settings: { skipRecap: boolean; skipIntro: boolean; skipOutro: boolean },
+  settings: Pick<SkipRules, 'skipRecap' | 'skipIntro' | 'skipOutro' | 'skipPreview' | 'skipPromo'>,
 ): boolean {
   switch (kind) {
     case 'recap':
@@ -64,5 +75,9 @@ export function isSegmentEnabled(
       return settings.skipIntro;
     case 'outro':
       return settings.skipOutro;
+    case 'preview':
+      return settings.skipPreview;
+    case 'promo':
+      return settings.skipPromo;
   }
 }

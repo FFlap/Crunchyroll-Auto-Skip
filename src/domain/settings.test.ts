@@ -37,6 +37,8 @@ describe('clampDelay', () => {
   });
 });
 
+const EXTRAS = { skipPreview: true, skipPromo: true, promoInstant: true };
+
 describe('normaliseSettings', () => {
   it('turns every skip on by default', () => {
     const settings = normaliseSettings(undefined);
@@ -45,6 +47,7 @@ describe('normaliseSettings', () => {
       skipRecap: true,
       skipIntro: true,
       skipOutro: true,
+      ...EXTRAS,
       delaySeconds: 3,
       shows: {},
     });
@@ -132,7 +135,7 @@ describe('per-show rules', () => {
   it('falls back to the defaults for a show with no rules of its own', () => {
     const settings = base({ skipIntro: false, delaySeconds: 5 });
     expect(resolveRules(settings, ONE_PIECE.id)).toEqual({
-      rules: { skipRecap: true, skipIntro: false, skipOutro: true, delaySeconds: 5 },
+      rules: { skipRecap: true, skipIntro: false, skipOutro: true, ...EXTRAS, delaySeconds: 5 },
       custom: false,
     });
   });
@@ -142,7 +145,7 @@ describe('per-show rules', () => {
       skipIntro: false,
     });
     expect(resolveRules(settings, ONE_PIECE.id)).toEqual({
-      rules: { skipRecap: false, skipIntro: false, skipOutro: true, delaySeconds: 6 },
+      rules: { skipRecap: false, skipIntro: false, skipOutro: true, ...EXTRAS, delaySeconds: 6 },
       custom: true,
     });
   });
@@ -199,6 +202,7 @@ describe('activeRules', () => {
       skipRecap: true,
       skipIntro: false,
       skipOutro: true,
+      ...EXTRAS,
       delaySeconds: 0,
     });
     expect(activeRules(settings, null).skipIntro).toBe(true);
@@ -216,6 +220,20 @@ describe('normaliseSettings: the show list comes from storage too', () => {
       },
     });
     expect(Object.keys(settings.shows)).toEqual(['GRMG8ZQZR']);
+  });
+
+  it('turns the preview and ad skips on for settings saved before they existed', () => {
+    const settings = normaliseSettings({
+      skipIntro: false,
+      shows: { GRMG8ZQZR: { title: 'One Piece', skipOutro: false, updatedAt: 5 } },
+    });
+    expect(settings).toMatchObject({ skipIntro: false, ...EXTRAS });
+    expect(settings.shows.GRMG8ZQZR).toMatchObject({ skipOutro: false, ...EXTRAS });
+  });
+
+  it('keeps the ad toggles exactly as saved', () => {
+    const settings = normaliseSettings({ skipPromo: false, promoInstant: false, skipPreview: 'no' });
+    expect(settings).toMatchObject({ skipPromo: false, promoInstant: false, skipPreview: true });
   });
 
   it('fills a half-written show from the defaults it was forked from', () => {
