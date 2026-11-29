@@ -5,7 +5,7 @@ export const RETRY_AFTER_MS = 500;
 export const MAX_ATTEMPTS = 3;
 export const SKIPPED_COOLDOWN_MS = 5000;
 const MEMORY_LIMIT = 60;
-// Allow the controller to wake faded controls without restarting the delay.
+// Allow the controller to wake faded controls; the countdown pauses meanwhile.
 export const HIDDEN_GRACE_MS = 750;
 
 interface Pending {
@@ -78,6 +78,11 @@ export class SkipScheduler {
     return this.pending;
   }
 
+  /** True while the pending prompt is briefly hidden and its countdown is paused. */
+  isPaused(): boolean {
+    return this.pending?.hiddenAt !== undefined;
+  }
+
   countdown(now: number): CountdownView | null {
     const pending = this.pending;
     if (!pending || pending.hiddenAt !== undefined) return null;
@@ -135,7 +140,13 @@ export class SkipScheduler {
       if (!valid) {
         this.pending = null;
       } else if (still.visible) {
-        delete pending.hiddenAt;
+        if (pending.hiddenAt !== undefined) {
+          // Resume where it paused so the skip never fires the moment the control returns.
+          const paused = now - pending.hiddenAt;
+          pending.armedAt += paused;
+          pending.fireAt += paused;
+          delete pending.hiddenAt;
+        }
       } else {
         pending.hiddenAt ??= now;
         if (now - pending.hiddenAt >= HIDDEN_GRACE_MS) this.pending = null;

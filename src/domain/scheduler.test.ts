@@ -220,19 +220,26 @@ describe('SkipScheduler resilience', () => {
     expect(scheduler.peek()).toBeNull();
   });
 
-  it('keeps the original deadline when waking a briefly faded control', () => {
+  it('pauses the countdown while a briefly faded control wakes', () => {
     const scheduler = make({ delaySeconds: 8 });
     scheduler.tick([intro()], 0);
     scheduler.tick([faded(intro())], 2000);
-    expect(scheduler.tick([intro()], 2000 + HIDDEN_GRACE_MS - 1).view?.totalMs).toBe(8000);
-    expect(scheduler.tick([intro()], 8000).click).toBe('a#1');
+    expect(scheduler.isPaused()).toBe(true);
+    const resumed = scheduler.tick([intro()], 2000 + HIDDEN_GRACE_MS - 1).view;
+    expect(scheduler.isPaused()).toBe(false);
+    expect(resumed?.totalMs).toBe(8000);
+    expect(resumed?.remainingMs).toBe(6000);
+    expect(scheduler.tick([intro()], 8000 + HIDDEN_GRACE_MS - 2).click).toBeNull();
+    expect(scheduler.tick([intro()], 8000 + HIDDEN_GRACE_MS - 1).click).toBe('a#1');
   });
 
-  it('does not click at the deadline until a faded control is visible again', () => {
+  it('never fires the moment a control returns after fading near its deadline', () => {
     const scheduler = make({ delaySeconds: 3 });
     scheduler.tick([intro()], 0);
-    expect(scheduler.tick([faded(intro())], 3000).click).toBeNull();
-    expect(scheduler.tick([intro()], 3200).click).toBe('a#1');
+    expect(scheduler.tick([faded(intro())], 2900).click).toBeNull();
+    expect(scheduler.tick([intro()], 3500).click).toBeNull();
+    expect(scheduler.tick([intro()], 3500).view?.remainingMs).toBe(100);
+    expect(scheduler.tick([intro()], 3600).click).toBe('a#1');
   });
 
   it('drops a hidden prompt whose label changed underneath its stable key', () => {

@@ -27,8 +27,11 @@ export const OVERLAY_CSS = `
   transition: opacity 240ms var(--ease-out-expo), transform 240ms var(--ease-out-expo);
 }
 
+/* .shell sets display, which overrides [hidden]; keep a hidden overlay from blocking clicks. */
+.shell[hidden] { display: none; }
 .shell[data-enter='true'] { opacity: 1; transform: translate3d(0, 0, 0); }
 .shell[data-leaving='true'] {
+  pointer-events: none;
   opacity: 0;
   transform: translate3d(0, 3px, 0);
   transition-duration: 130ms;

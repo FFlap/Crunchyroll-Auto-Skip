@@ -12,6 +12,7 @@ const MUTATION_DEBOUNCE_MS = 16;
 const PRESS_SETTLED_MS = 4000;
 const MEANINGFUL_SEEK_S = 1;
 const WAKE_INTERVAL_MS = 500;
+const PAUSED_WAKE_INTERVAL_MS = 100;
 const MASK_HOLD_AFTER_PRESS_MS = 500;
 
 interface ControllerDeps {
@@ -176,15 +177,9 @@ export class SkipController {
     if (this.stopped) return;
     this.detectEpisodeChange();
     const now = this.now();
-    const pending = this.scheduler.peek();
-    const target = this.hits.find((hit) => hit.key === pending?.key)?.target;
-    if (target?.isConnected && now - this.lastWakeAt >= WAKE_INTERVAL_MS) {
-      this.lastWakeAt = now;
-      keepControlsAwake(target);
-    }
-
     this.hits = this.scanner.scan(this.deps.doc, now);
     const result = this.scheduler.tick(this.hits, now, this.video?.currentTime, isPlaying(this.video));
+    this.wakePendingControl(now);
     const hit = this.hits.find((hit) => hit.key === result.view?.key && hit.visible);
     this.activeTarget = hit?.target ?? null;
 
@@ -209,6 +204,16 @@ export class SkipController {
       this.overlay?.render(result.view, rect);
     }
     this.syncRaf();
+  }
+
+  private wakePendingControl(now: number): void {
+    const pending = this.scheduler.peek();
+    const target = this.hits.find((hit) => hit.key === pending?.key)?.target;
+    // A faded control is woken right away so its paused countdown resumes without a gap.
+    const interval = this.scheduler.isPaused() ? PAUSED_WAKE_INTERVAL_MS : WAKE_INTERVAL_MS;
+    if (!target?.isConnected || now - this.lastWakeAt < interval) return;
+    this.lastWakeAt = now;
+    keepControlsAwake(target);
   }
 
   private mask(target: HTMLElement): void {
