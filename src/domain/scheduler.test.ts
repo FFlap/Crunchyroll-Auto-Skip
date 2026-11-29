@@ -257,10 +257,23 @@ describe('SkipScheduler resilience', () => {
   it('restarts the countdown when a control returns after the grace window, even unsampled', () => {
     const scheduler = make({ delaySeconds: 3 });
     scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 2890);
     scheduler.tick([faded(intro())], 2900);
+    expect(scheduler.isPaused()).toBe(true);
     const view = scheduler.tick([intro()], 2900 + HIDDEN_GRACE_MS + 60).view;
     expect(view?.remainingMs).toBe(3000);
     expect(scheduler.isPaused()).toBe(false);
+  });
+
+  it('measures the grace window from the first hidden check, not the last visible one', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 1000);
+    scheduler.tick([faded(intro())], 1250);
+    // Hidden for 500 ms by the checks, though 750 ms passed since it was last seen.
+    expect(scheduler.tick([intro()], 1750).view?.remainingMs).toBe(2000);
+    expect(scheduler.tick([intro()], 3749).click).toBeNull();
+    expect(scheduler.tick([intro()], 3750).click).toBe('a#1');
   });
 
   it('drops a hidden prompt whose label changed underneath its stable key', () => {

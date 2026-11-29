@@ -65,6 +65,13 @@ function insidePlayer(el: HTMLElement): boolean {
   return el.closest('#player-container')?.querySelector('video') != null;
 }
 
+function insideDeniedControl(target: HTMLElement): boolean {
+  for (let el: HTMLElement | null = target; el; el = el.parentElement?.closest<HTMLElement>(CLICKABLE_SELECTOR) ?? null) {
+    if (isDeniedLabel(labelOf(el))) return true;
+  }
+  return false;
+}
+
 function labelOf(el: HTMLElement): string {
   const aria = el.getAttribute('aria-label');
   if (aria && aria.trim()) return aria;
@@ -130,8 +137,9 @@ export class SkipScanner {
       // The player puts one "skip-intro" icon on every pill, so tokens nested inside the
       // control never name it; only the control itself or a wrapper around it can.
       const label = labelOf(target);
-      // The control's own label decides first: a nested "Skip Intro" never makes Next Episode safe.
-      if (isDeniedLabel(label)) continue;
+      // A nested "Skip Intro" never makes Next Episode safe: the click bubbles to every control
+      // around the target, so none of them may carry a denied label.
+      if (insideDeniedControl(target)) continue;
       const tokens = target.contains(el) ? tokensOf(target) : tokensOf(el);
       const kind = classifyLabel(label) ?? classifyLabel(labelOf(el)) ?? classifyTokens(tokens, label);
       if (!kind) continue;

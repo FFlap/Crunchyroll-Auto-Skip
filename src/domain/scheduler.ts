@@ -13,8 +13,9 @@ interface Pending {
   kind: SegmentKind;
   armedAt: number;
   fireAt: number;
-  /** Last tick the control was seen visible; a fade is timed from here, not from its first hidden tick. */
+  /** Last tick the control was seen visible; the countdown resumes with the time left here. */
   seenAt: number;
+  /** First tick the control was seen hidden; the grace window is measured from here. */
   hiddenAt?: number;
 }
 
@@ -147,14 +148,14 @@ export class SkipScheduler {
         if (pending.hiddenAt !== undefined) {
           // Resume with the time left when it was last seen, so the skip never fires the moment
           // the control returns.
-          const paused = now - pending.hiddenAt;
+          const paused = now - pending.seenAt;
           pending.armedAt += paused;
           pending.fireAt += paused;
           delete pending.hiddenAt;
         }
         pending.seenAt = now;
       } else {
-        pending.hiddenAt ??= pending.seenAt;
+        pending.hiddenAt ??= now;
         if (now - pending.hiddenAt >= HIDDEN_GRACE_MS) this.pending = null;
       }
     }
