@@ -89,11 +89,8 @@ body {
 }
 
 /* A setting that refines the row above it. */
-.rule-row--sub {
-  padding-left: calc(var(--row-pad-x) + 0.875rem);
-}
-
 .rule-row--sub .rule-name {
+  margin-left: 0.875rem;
   font-size: var(--text-note);
   color: var(--color-paper-dim);
 }
