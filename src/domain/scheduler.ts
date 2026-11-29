@@ -39,14 +39,15 @@ export class SkipScheduler {
     this.settings = settings;
   }
 
-  get delayMs(): number {
+  delayFor(kind: SegmentKind): number {
+    if (kind === 'promo' && this.settings.promoInstant) return 0;
     return Math.max(0, this.settings.delaySeconds) * 1000;
   }
 
   updateSettings(settings: ActiveRules): void {
     this.settings = settings;
     if (this.pending) {
-      this.pending.fireAt = this.pending.armedAt + this.delayMs;
+      this.pending.fireAt = this.pending.armedAt + this.delayFor(this.pending.kind);
     }
   }
 
@@ -105,7 +106,7 @@ export class SkipScheduler {
           phase: 'firing',
           progress: 1,
           remainingMs: 0,
-          totalMs: this.delayMs,
+          totalMs: this.delayFor(sighting.kind),
         },
       };
     }
@@ -129,7 +130,12 @@ export class SkipScheduler {
           !this.clicks.has(s.key),
       );
       if (next) {
-        this.pending = { key: next.key, kind: next.kind, armedAt: now, fireAt: now + this.delayMs };
+        this.pending = {
+          key: next.key,
+          kind: next.kind,
+          armedAt: now,
+          fireAt: now + this.delayFor(next.kind),
+        };
       }
     }
 

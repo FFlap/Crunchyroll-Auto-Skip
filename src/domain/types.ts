@@ -1,9 +1,13 @@
-export type SegmentKind = 'recap' | 'intro' | 'outro';
+export type SegmentKind = 'recap' | 'intro' | 'outro' | 'preview' | 'promo';
 
 export interface SkipRules {
   skipRecap: boolean;
   skipIntro: boolean;
   skipOutro: boolean;
+  skipPreview: boolean;
+  skipPromo: boolean;
+  /** Promos skip without waiting for the countdown. */
+  promoInstant: boolean;
   delaySeconds: number;
 }
 
@@ -30,6 +34,9 @@ export const DEFAULT_SETTINGS: Settings = {
   skipRecap: true,
   skipIntro: true,
   skipOutro: true,
+  skipPreview: true,
+  skipPromo: true,
+  promoInstant: true,
   delaySeconds: 3,
   shows: {},
 };

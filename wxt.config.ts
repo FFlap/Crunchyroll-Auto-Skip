@@ -8,7 +8,7 @@ export default defineConfig({
   }),
   manifest: {
     name: 'Crunchyroll Auto Skip',
-    description: 'Automatically skips recaps, intros, and credits on Crunchyroll.',
+    description: 'Automatically skips recaps, intros, credits, previews, and promos on Crunchyroll.',
     version: '1.0.0',
     permissions: ['storage', 'scripting'],
     host_permissions: ['https://*.crunchyroll.com/*'],

@@ -77,7 +77,15 @@ export default defineContentScript({
     if (metaSource()) setTimeout(watch, SEARCHING_MS);
 
     await waitForPlayerFrame();
-    if (!retired) live.start();
+    if (retired) return;
+    // Page metadata often lands while the player loads; pick up this show's rules before the
+    // first (possibly instant) skip.
+    const latest = readSeries();
+    if (latest && (latest.id !== series?.id || latest.title !== series?.title)) {
+      series = latest;
+      live.setSeries(latest);
+    }
+    live.start();
   },
 });
 

@@ -62,6 +62,54 @@ describe('SkipScanner', () => {
     expect(hits[0]?.kind).toBe('outro');
   });
 
+  // Markup as Crunchyroll's player renders its skip pill, icon test id included.
+  const pill = (label: string) =>
+    `<div id="player-container"><video></video><button aria-label="${label}" class="kat:rounded-full">` +
+    `<svg data-testid="skip-intro-icon"></svg><span>${label}</span></button></div>`;
+
+  it('reads a promo pill as an ad, not the intro its icon is named after', () => {
+    mount(pill('Skip'));
+    const hits = scanner.scan(document);
+    expect(hits).toHaveLength(1);
+    expect(hits[0]?.kind).toBe('promo');
+    expect(hits[0]?.target.tagName).toBe('BUTTON');
+  });
+
+  it.each([
+    ['Skip Preview', 'preview'],
+    ['Skip Credits', 'outro'],
+    ['Skip Recap', 'recap'],
+  ] as const)('names the %s pill from its label despite the shared icon', (label, kind) => {
+    mount(pill(label));
+    expect(scanner.scan(document).map((hit) => hit.kind)).toEqual([kind]);
+  });
+
+  it('ignores a bare Skip outside the video player, even under a shared app root', () => {
+    mount(
+      `<div id="app">${pill('Skip Intro')}` +
+        '<div role="dialog" class="onboarding"><button>Skip</button></div></div>',
+    );
+    expect(scanner.scan(document).map((hit) => hit.kind)).toEqual(['intro']);
+  });
+
+  it.each([
+    ['オープニングをスキップ', 'intro'],
+    ['Salta', 'promo'],
+  ] as const)('reads the translated %s pill from its label, not the shared icon', (label, kind) => {
+    mount(pill(label));
+    expect(scanner.scan(document).map((hit) => hit.kind)).toEqual([kind]);
+  });
+
+  it('never reads the shared intro icon as the name of an unlabelled-language pill', () => {
+    mount(pill('Пропустить титры'));
+    expect(scanner.scan(document)).toHaveLength(0);
+  });
+
+  it('ignores a Skip Ad pill even though its icon says intro', () => {
+    mount(pill('Skip Ad'));
+    expect(scanner.scan(document)).toHaveLength(0);
+  });
+
   it('sees controls inside a shadow root', () => {
     const host = document.createElement('div');
     document.body.appendChild(host);
