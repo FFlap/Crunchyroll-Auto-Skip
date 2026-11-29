@@ -88,6 +88,17 @@ body {
   letter-spacing: -0.012em;
 }
 
+/* A setting that refines the row above it. */
+.rule-row--sub .rule-name {
+  margin-inline-start: 0.875rem;
+  font-size: var(--text-note);
+  color: var(--color-paper-dim);
+}
+
+.rule-row--sub[data-off='true'] {
+  opacity: 0.45;
+}
+
 .rocker {
   position: relative;
   display: block;

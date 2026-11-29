@@ -53,6 +53,36 @@ describe('SkipScheduler countdown', () => {
   });
 });
 
+describe('SkipScheduler: ads', () => {
+  const promo = (key = 'p#1'): Sighting => ({ key, kind: 'promo', visible: true });
+
+  it('skips an ad at once while the countdown still applies to everything else', () => {
+    const scheduler = make({ delaySeconds: 5 });
+    expect(scheduler.tick([promo()], 0)).toMatchObject({
+      click: 'p#1',
+      view: { kind: 'promo', phase: 'firing', totalMs: 0 },
+    });
+    expect(scheduler.tick([intro()], 100)).toMatchObject({ click: null, view: { totalMs: 5000 } });
+  });
+
+  it('waits out the normal delay when instant ad skipping is off', () => {
+    const scheduler = make({ delaySeconds: 2, promoInstant: false });
+    expect(scheduler.tick([promo()], 0).click).toBeNull();
+    expect(scheduler.tick([promo()], 2000).click).toBe('p#1');
+  });
+
+  it('leaves the ad alone when its toggle is off', () => {
+    const scheduler = make({ skipPromo: false });
+    expect(scheduler.tick([promo()], 0)).toEqual({ click: null, view: null });
+  });
+
+  it('treats the preview as its own segment with its own toggle', () => {
+    const preview: Sighting = { key: 'v#1', kind: 'preview', visible: true };
+    expect(make({ delaySeconds: 0 }).tick([preview], 0).click).toBe('v#1');
+    expect(make({ delaySeconds: 0, skipPreview: false }).tick([preview], 0).click).toBeNull();
+  });
+});
+
 describe('SkipScheduler cancellation', () => {
   it('suppresses the cancelled segment for the rest of the episode', () => {
     const scheduler = make({ delaySeconds: 3 });

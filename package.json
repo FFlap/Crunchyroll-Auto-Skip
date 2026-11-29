@@ -1,7 +1,7 @@
 {
   "name": "crunchyroll-auto-skip",
   "version": "1.0.0",
-  "description": "Automatically skips recaps, intros, and credits on Crunchyroll.",
+  "description": "Automatically skips recaps, intros, credits, previews, and promos on Crunchyroll.",
   "scripts": {
     "dev": "wxt",
     "build": "wxt build",

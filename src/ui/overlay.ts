@@ -7,6 +7,8 @@ const SEGMENT_LABEL: Record<SegmentKind, string> = {
   recap: 'Recap',
   intro: 'Intro',
   outro: 'Credits',
+  preview: 'Preview',
+  promo: 'Ad',
 };
 
 interface OverlayCallbacks {

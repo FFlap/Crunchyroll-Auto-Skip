@@ -138,11 +138,21 @@ export class SkipController {
   }
 
   private handleSeek = (): void => {
+    if (this.stopped) return;
     const pressed = this.pressed;
+    const video = this.video;
     const now = this.now();
-    if (pressed && now - pressed.at <= PRESS_SETTLED_MS &&
-        Math.abs((this.video?.currentTime ?? 0) - pressed.from) >= MEANINGFUL_SEEK_S) {
-      this.scheduler.markSkipped(pressed.kind, now, this.video?.currentTime);
+    if (pressed && video && now - pressed.at <= PRESS_SETTLED_MS) {
+      const landed = video.currentTime;
+      if (Math.abs(landed - pressed.from) < MEANINGFUL_SEEK_S) return;
+      this.pressed = null;
+      if (landed < pressed.from) {
+        // The player can flash a stale prompt on load; a skip must never rewind.
+        this.scheduler.markSkipped(pressed.kind, now, pressed.from);
+        video.currentTime = pressed.from;
+      } else {
+        this.scheduler.markSkipped(pressed.kind, now, landed);
+      }
     }
     this.pressed = null;
     this.scheduler.dropPending();
