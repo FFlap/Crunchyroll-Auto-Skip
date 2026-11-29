@@ -177,7 +177,8 @@ export class SkipOverlay {
   }
 
   hide(): void {
-    if (this.shell.hidden) return;
+    if (this.shell.hidden || this.shell.dataset.leaving === 'true') return;
+    clearTimeout(this.flashTimer);
     this.currentKey = null;
     this.shell.dataset.leaving = 'true';
     delete this.shell.dataset.enter;

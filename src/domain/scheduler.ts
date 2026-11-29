@@ -1,16 +1,22 @@
 import { isSegmentEnabled } from './classify';
-import type { ActiveRules, SegmentKind, Sighting, TickResult } from './types';
+import type { ActiveRules, CountdownView, SegmentKind, Sighting, TickResult } from './types';
 
 export const RETRY_AFTER_MS = 500;
 export const MAX_ATTEMPTS = 3;
 export const SKIPPED_COOLDOWN_MS = 5000;
 const MEMORY_LIMIT = 60;
+// Allow the controller to wake faded controls; the countdown pauses meanwhile.
+export const HIDDEN_GRACE_MS = 750;
 
 interface Pending {
   key: string;
   kind: SegmentKind;
   armedAt: number;
   fireAt: number;
+  /** Last tick the control was seen visible; the countdown resumes with the time left here. */
+  seenAt: number;
+  /** First tick the control was seen hidden; the grace window is measured from here. */
+  hiddenAt?: number;
 }
 
 interface SkipRecord {
@@ -75,6 +81,25 @@ export class SkipScheduler {
     return this.pending;
   }
 
+  /** True while the pending prompt is briefly hidden and its countdown is paused. */
+  isPaused(): boolean {
+    return this.pending?.hiddenAt !== undefined;
+  }
+
+  countdown(now: number): CountdownView | null {
+    const pending = this.pending;
+    if (!pending || pending.hiddenAt !== undefined) return null;
+    const totalMs = Math.max(0, pending.fireAt - pending.armedAt);
+    return {
+      key: pending.key,
+      kind: pending.kind,
+      phase: 'counting',
+      progress: totalMs === 0 ? 1 : Math.min(1, Math.max(0, (now - pending.armedAt) / totalMs)),
+      remainingMs: Math.max(0, pending.fireAt - now),
+      totalMs,
+    };
+  }
+
   tick(
     sightings: readonly Sighting[],
     now: number,
@@ -90,9 +115,7 @@ export class SkipScheduler {
       if (!sighting.visible) continue;
       const record = this.clicks.get(sighting.key);
       if (!record) continue;
-      if (!isSegmentEnabled(sighting.kind, this.settings)) continue;
-      if (this.isCancelled(sighting)) continue;
-      if (this.isRetired(sighting, now, videoTime)) continue;
+      if (!playing || !this.canHandle(sighting, now, videoTime)) continue;
       if (record.attempts >= MAX_ATTEMPTS) continue;
       if (now - record.at < RETRY_AFTER_MS) continue;
 
@@ -112,21 +135,36 @@ export class SkipScheduler {
     }
 
     if (this.pending) {
-      const still = sightings.find((s) => s.key === this.pending!.key);
+      const pending = this.pending;
+      const still = sightings.find((s) => s.key === pending.key && s.kind === pending.kind);
       const valid =
         still !== undefined &&
-        isSegmentEnabled(still.kind, this.settings) &&
-        !this.isCancelled(still);
-      if (!valid) this.pending = null;
+        this.canHandle(still, now, videoTime);
+      const graceOver = pending.hiddenAt !== undefined && now - pending.hiddenAt >= HIDDEN_GRACE_MS;
+      if (!valid || graceOver) {
+        // A control that stayed hidden past the grace window arms a fresh countdown if it returns.
+        this.pending = null;
+      } else if (still.visible) {
+        if (pending.hiddenAt !== undefined) {
+          // Resume with the time left when it was last seen, so the skip never fires the moment
+          // the control returns.
+          const paused = now - pending.seenAt;
+          pending.armedAt += paused;
+          pending.fireAt += paused;
+          delete pending.hiddenAt;
+        }
+        pending.seenAt = now;
+      } else {
+        pending.hiddenAt ??= now;
+        if (now - pending.hiddenAt >= HIDDEN_GRACE_MS) this.pending = null;
+      }
     }
 
     if (!this.pending && playing) {
       const next = sightings.find(
         (s) =>
           s.visible &&
-          isSegmentEnabled(s.kind, this.settings) &&
-          !this.isCancelled(s) &&
-          !this.isRetired(s, now, videoTime) &&
+          this.canHandle(s, now, videoTime) &&
           !this.clicks.has(s.key),
       );
       if (next) {
@@ -135,12 +173,13 @@ export class SkipScheduler {
           kind: next.kind,
           armedAt: now,
           fireAt: now + this.delayFor(next.kind),
+          seenAt: now,
         };
       }
     }
 
     const pending = this.pending;
-    if (!pending) return EMPTY;
+    if (!pending || pending.hiddenAt !== undefined) return EMPTY;
 
     const totalMs = Math.max(0, pending.fireAt - pending.armedAt);
 
@@ -161,17 +200,9 @@ export class SkipScheduler {
       };
     }
 
-    const elapsed = now - pending.armedAt;
     return {
       click: null,
-      view: {
-        key: pending.key,
-        kind: pending.kind,
-        phase: 'counting',
-        progress: totalMs === 0 ? 1 : Math.min(1, Math.max(0, elapsed / totalMs)),
-        remainingMs: Math.max(0, pending.fireAt - now),
-        totalMs,
-      },
+      view: this.countdown(now),
     };
   }
 
@@ -180,7 +211,7 @@ export class SkipScheduler {
     if (this.pending?.kind === kind) this.pending = null;
   }
 
-  isHandling(sighting: Sighting, now: number, videoTime?: number): boolean {
+  private canHandle(sighting: Sighting, now: number, videoTime?: number): boolean {
     if (!this.settings.enabled) return false;
     if (!isSegmentEnabled(sighting.kind, this.settings)) return false;
     return !this.isCancelled(sighting) && !this.isRetired(sighting, now, videoTime);

@@ -57,26 +57,25 @@ export function pressElement(el: HTMLElement): void {
     buttons: 1,
   };
 
-  const fire = (type: string, init: MouseEventInit) => fireAt(el, type, init);
-
-  const pointerInit: MouseEventInit = {
+  const pointerInit: PointerEventInit = {
     ...base,
-    ...({ pointerId: 1, pointerType: 'mouse', isPrimary: true } as MouseEventInit),
+    pointerId: 1,
+    pointerType: 'mouse',
+    isPrimary: true,
   };
   const released: MouseEventInit = { ...base, buttons: 0 };
 
   try {
-    el.focus?.({ preventScroll: true });
+    el.focus({ preventScroll: true });
   } catch {
     // Focus is optional.
   }
 
-  fire('pointerover', pointerInit);
-  fire('pointerenter', pointerInit);
-  fire('pointerdown', pointerInit);
-  fire('mousedown', base);
-  fire('pointerup', { ...pointerInit, buttons: 0 });
-  fire('mouseup', released);
-  fire('click', { ...released, detail: 1 });
-
+  fireAt(el, 'pointerover', pointerInit);
+  fireAt(el, 'pointerenter', pointerInit);
+  fireAt(el, 'pointerdown', pointerInit);
+  fireAt(el, 'mousedown', base);
+  fireAt(el, 'pointerup', { ...pointerInit, buttons: 0 });
+  fireAt(el, 'mouseup', released);
+  fireAt(el, 'click', { ...released, detail: 1 });
 }

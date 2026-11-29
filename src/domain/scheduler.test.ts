@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  HIDDEN_GRACE_MS,
   MAX_ATTEMPTS,
   RETRY_AFTER_MS,
   SCRUB_BACK_S,
@@ -211,22 +212,81 @@ describe('SkipScheduler resilience', () => {
     expect(scheduler.tick([intro('i#1')], 3000).click).toBe('i#1');
   });
 
-  it('finishes a countdown after the player fades its own button out', () => {
+  it('hides the countdown and never clicks a control that stays faded', () => {
     const scheduler = make({ delaySeconds: 3 });
     scheduler.tick([intro()], 0);
-    expect(scheduler.tick([faded(intro())], 2000).view).toMatchObject({
-      phase: 'counting',
-      kind: 'intro',
-    });
-    expect(scheduler.tick([faded(intro())], 3000).click).toBe('a#1');
+    expect(scheduler.tick([faded(intro())], 2000)).toEqual({ click: null, view: null });
+    expect(scheduler.tick([faded(intro())], 3000)).toEqual({ click: null, view: null });
+    expect(scheduler.peek()).toBeNull();
   });
 
-  it('keeps the countdown running at full length across the fade', () => {
+  it('pauses the countdown while a briefly faded control wakes', () => {
     const scheduler = make({ delaySeconds: 8 });
     scheduler.tick([intro()], 0);
-    expect(scheduler.tick([faded(intro())], 2000).view?.progress).toBeCloseTo(0.25);
-    expect(scheduler.tick([faded(intro())], 6000).view?.progress).toBeCloseTo(0.75);
-    expect(scheduler.tick([faded(intro())], 8000).click).toBe('a#1');
+    scheduler.tick([intro()], 2000);
+    scheduler.tick([faded(intro())], 2010);
+    expect(scheduler.isPaused()).toBe(true);
+    const resumed = scheduler.tick([intro()], 2000 + HIDDEN_GRACE_MS - 1).view;
+    expect(scheduler.isPaused()).toBe(false);
+    expect(resumed?.totalMs).toBe(8000);
+    expect(resumed?.remainingMs).toBe(6000);
+    expect(scheduler.tick([intro()], 8000 + HIDDEN_GRACE_MS - 2).click).toBeNull();
+    expect(scheduler.tick([intro()], 8000 + HIDDEN_GRACE_MS - 1).click).toBe('a#1');
+  });
+
+  it('never fires the moment a control returns after fading near its deadline', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 2900);
+    expect(scheduler.tick([faded(intro())], 2910).click).toBeNull();
+    expect(scheduler.tick([intro()], 3500).click).toBeNull();
+    expect(scheduler.tick([intro()], 3500).view?.remainingMs).toBe(100);
+    expect(scheduler.tick([intro()], 3600).click).toBe('a#1');
+  });
+
+  it('times a fade from the last visible tick so the deadline cannot pass between samples', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 2990);
+    expect(scheduler.tick([faded(intro())], 3005).click).toBeNull();
+    expect(scheduler.tick([intro()], 3200).click).toBeNull();
+    expect(scheduler.tick([intro()], 3200).view?.remainingMs).toBe(10);
+    expect(scheduler.tick([intro()], 3210).click).toBe('a#1');
+  });
+
+  it('restarts the countdown when a control returns after the grace window, even unsampled', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 2890);
+    scheduler.tick([faded(intro())], 2900);
+    expect(scheduler.isPaused()).toBe(true);
+    const view = scheduler.tick([intro()], 2900 + HIDDEN_GRACE_MS + 60).view;
+    expect(view?.remainingMs).toBe(3000);
+    expect(scheduler.isPaused()).toBe(false);
+  });
+
+  it('measures the grace window from the first hidden check, not the last visible one', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 1000);
+    scheduler.tick([faded(intro())], 1250);
+    // Hidden for 500 ms by the checks, though 750 ms passed since it was last seen.
+    expect(scheduler.tick([intro()], 1750).view?.remainingMs).toBe(2000);
+    expect(scheduler.tick([intro()], 3749).click).toBeNull();
+    expect(scheduler.tick([intro()], 3750).click).toBe('a#1');
+  });
+
+  it('drops a hidden prompt whose label changed underneath its stable key', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    expect(scheduler.tick([faded(outro('a#1'))], 1000).view).toBeNull();
+    expect(scheduler.peek()).toBeNull();
+  });
+
+  it('does not retry while the next stream is still loading', () => {
+    const scheduler = make({ delaySeconds: 0 });
+    scheduler.tick([intro()], 0);
+    expect(scheduler.tick([intro()], RETRY_AFTER_MS, 0, false).click).toBeNull();
   });
 
   it('never arms from a control that is only ever faded out', () => {
@@ -299,27 +359,6 @@ describe('a skip that lands inside its own segment', () => {
 
     const recap = [{ key: 'a#2', kind: 'recap' as const, visible: true }];
     expect(scheduler.tick(recap, 1000).click).toBe('a#2');
-  });
-});
-
-describe('isHandling: which control the extension stands in front of', () => {
-  it('claims an enabled segment even before it is visible', () => {
-    const scheduler = make();
-    expect(scheduler.isHandling(faded(intro()), 0)).toBe(true);
-  });
-
-  it('releases it once cancelled, disabled, or already skipped', () => {
-    const cancelled = make();
-    cancelled.cancel('a#1', 'intro');
-    expect(cancelled.isHandling(intro(), 0)).toBe(false);
-
-    expect(make({ skipIntro: false }).isHandling(intro(), 0)).toBe(false);
-    expect(make({ enabled: false }).isHandling(intro(), 0)).toBe(false);
-
-    const skipped = make();
-    skipped.markSkipped('intro', 0);
-    expect(skipped.isHandling(intro(), 1000)).toBe(false);
-    expect(skipped.isHandling(intro(), 9000)).toBe(true);
   });
 });
 

@@ -29,10 +29,16 @@ const PATTERNS: ReadonlyArray<readonly [SegmentKind, RegExp]> = [
 const SKIP_VERB = /\bskip\b|\bsaltar\b|\bsalta\b|\bpular\b|\bpasser\b|überspringen|スキップ/;
 const SKIP_VERBS = new RegExp(SKIP_VERB.source, 'g');
 
+/** True for labels of actions that must never be pressed, such as Next Episode or ads. */
+export function isDeniedLabel(raw: string | null | undefined): boolean {
+  const label = normaliseLabel(raw);
+  return DENY.some((deny) => deny.test(label));
+}
+
 export function classifyLabel(raw: string | null | undefined): SegmentKind | null {
   const label = normaliseLabel(raw);
   if (!label || label.length > 60) return null;
-  if (DENY.some((deny) => deny.test(label))) return null;
+  if (isDeniedLabel(label)) return null;
   if (!SKIP_VERB.test(label)) return null;
 
   for (const [kind, pattern] of PATTERNS) {
@@ -51,7 +57,7 @@ export function classifyTokens(
   tokens: readonly (string | null | undefined)[],
   label = '',
 ): SegmentKind | null {
-  if (SKIP_VERB.test(normaliseLabel(label))) return null;
+  if (SKIP_VERB.test(normaliseLabel(label)) || isDeniedLabel(label)) return null;
   const joined = normaliseLabel(tokens.filter(Boolean).join(' '));
   if (!joined) return null;
   if (!/\bskip\b/.test(joined)) return null;

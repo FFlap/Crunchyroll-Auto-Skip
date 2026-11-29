@@ -97,14 +97,6 @@ async function expectNoSkip(episode) {
   return after.t;
 }
 
-function detectedSeries(extensionPage) {
-  return extensionPage.evaluate(async (message) => {
-    const [tab] = await chrome.tabs.query({ url: 'https://www.crunchyroll.com/*' });
-    if (!tab) return { error: 'no crunchyroll tab' };
-    return chrome.tabs.sendMessage(tab.id, { type: message }, { frameId: 0 });
-  }, SERIES_MESSAGE);
-}
-
 const CASES = [];
 const test = (name, fn) => CASES.push({ name, fn });
 

@@ -1,6 +1,6 @@
 import { SkipScheduler } from '../domain/scheduler';
 import { activeRules } from '../domain/settings';
-import type { SeriesRef, SegmentKind, Settings, Sighting } from '../domain/types';
+import type { SeriesRef, SegmentKind, Settings } from '../domain/types';
 import { SkipOverlay } from '../ui/overlay';
 import type { OverlayRect } from '../ui/overlay';
 import { keepControlsAwake, pressElement } from './click';
@@ -12,8 +12,8 @@ const MUTATION_DEBOUNCE_MS = 16;
 const PRESS_SETTLED_MS = 4000;
 const MEANINGFUL_SEEK_S = 1;
 const WAKE_INTERVAL_MS = 500;
+const PAUSED_WAKE_INTERVAL_MS = 100;
 const MASK_HOLD_AFTER_PRESS_MS = 500;
-const WAKE_SETTLE_MS = 220;
 
 interface ControllerDeps {
   doc: Document;
@@ -30,27 +30,22 @@ export class SkipController {
   private observer: MutationObserver | null = null;
   private heartbeat: ReturnType<typeof setInterval> | undefined;
   private debounce: ReturnType<typeof setTimeout> | undefined;
+  private feedbackTimer: ReturnType<typeof setTimeout> | undefined;
   private raf = 0;
   private hits: ScanHit[] = [];
   private activeTarget: HTMLElement | null = null;
-  private lastRect: OverlayRect | null = null;
   private lastUrl: string;
-  private pressedKind: SegmentKind | null = null;
-  private pressedAt = 0;
-  private pressedFrom = 0;
-  private pressedVideo: HTMLVideoElement | null = null;
-  private masked: HTMLElement | null = null;
-  private maskSuppressed = false;
+  private pressed: { kind: SegmentKind; at: number; from: number } | null = null;
+  private masked: { target: HTMLElement; clip: string; priority: string } | null = null;
   private lastWakeAt = -Infinity;
   private readonly visible: VisibilityProbe;
-  private videos = new WeakSet<HTMLVideoElement>();
-  private stopped = false;
+  private video: HTMLVideoElement | null = null;
+  private stopped = true;
   private seriesId: string | null;
-
   private readonly now: () => number;
 
   constructor(private deps: ControllerDeps) {
-    this.now = deps.now ?? (() => Date.now());
+    this.now = deps.now ?? Date.now;
     this.visible = deps.visibility ?? domVisibility;
     this.scanner = new SkipScanner(this.visible);
     this.seriesId = deps.series?.id ?? null;
@@ -59,32 +54,36 @@ export class SkipController {
   }
 
   start(): void {
+    if (!this.stopped) return;
+    this.stopped = false;
     const { doc } = this.deps;
     this.overlay = new SkipOverlay(doc, { onCancel: (key) => this.cancel(key) });
-
     this.observer = new MutationObserver(() => this.schedulePump());
     this.observer.observe(doc.documentElement, {
       childList: true,
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-testid'],
+      attributeFilter: [
+        'class', 'style', 'hidden', 'aria-hidden', 'aria-label', 'aria-disabled',
+        'disabled', 'inert', 'data-testid',
+      ],
     });
-
     this.heartbeat = setInterval(() => this.pump(), HEARTBEAT_MS);
-    doc.addEventListener('fullscreenchange', () => this.schedulePump(), true);
+    doc.addEventListener('fullscreenchange', this.schedulePump, true);
     this.pump();
   }
 
   stop(): void {
+    if (this.stopped) return;
     this.stopped = true;
-    this.forgetPress();
-    this.maskSuppressed = false;
-    this.unmask();
     this.observer?.disconnect();
     clearInterval(this.heartbeat);
     clearTimeout(this.debounce);
-    if (this.raf) cancelAnimationFrame(this.raf);
+    this.debounce = undefined;
+    this.deps.doc.removeEventListener('fullscreenchange', this.schedulePump, true);
+    this.detachVideo();
+    this.resetEpisode();
     this.overlay?.destroy();
     this.overlay = null;
   }
@@ -103,236 +102,185 @@ export class SkipController {
 
   private applyRules(): void {
     this.scheduler.updateSettings(activeRules(this.deps.settings, this.seriesId));
-    if (this.scheduler.peek()) this.pump();
+    this.clearFeedback();
+    this.pump();
   }
 
-  private schedulePump(): void {
-    if (this.stopped) return;
-    clearTimeout(this.debounce);
-    this.debounce = setTimeout(() => this.pump(), MUTATION_DEBOUNCE_MS);
-  }
+  private schedulePump = (): void => {
+    if (this.stopped || this.debounce !== undefined) return;
+    this.debounce = setTimeout(() => {
+      this.debounce = undefined;
+      this.pump();
+    }, MUTATION_DEBOUNCE_MS);
+  };
 
   private detectEpisodeChange(): void {
-    const view = this.deps.doc.defaultView;
-    const href = view?.location.href ?? '';
-    if (href !== this.lastUrl) {
-      this.lastUrl = href;
-      this.resetEpisode();
-    }
-
-    for (const video of this.deps.doc.querySelectorAll('video')) {
-      if (this.videos.has(video)) continue;
-      this.videos.add(video);
-      const reset = () => this.resetEpisode();
-      video.addEventListener('loadstart', reset);
-      video.addEventListener('emptied', reset);
-      video.addEventListener('seeking', this.handleSeek);
-      video.addEventListener('seeked', this.handleSeek);
-    }
+    const href = this.deps.doc.defaultView?.location.href ?? '';
+    const video = this.deps.doc.querySelector('video');
+    if (href !== this.lastUrl || (this.video && video !== this.video)) this.resetEpisode();
+    this.lastUrl = href;
+    if (video === this.video) return;
+    this.detachVideo();
+    this.video = video;
+    video?.addEventListener('loadstart', this.resetEpisode);
+    video?.addEventListener('emptied', this.resetEpisode);
+    video?.addEventListener('ended', this.resetEpisode);
+    video?.addEventListener('seeking', this.handleSeek);
+    video?.addEventListener('seeked', this.handleSeek);
   }
 
-  private handleSeek = (event: Event): void => {
+  private detachVideo(): void {
+    this.video?.removeEventListener('loadstart', this.resetEpisode);
+    this.video?.removeEventListener('emptied', this.resetEpisode);
+    this.video?.removeEventListener('ended', this.resetEpisode);
+    this.video?.removeEventListener('seeking', this.handleSeek);
+    this.video?.removeEventListener('seeked', this.handleSeek);
+    this.video = null;
+  }
+
+  private handleSeek = (): void => {
     if (this.stopped) return;
-    const pressed = this.pressedKind;
-    const video = event.target as HTMLVideoElement | null;
-    if (pressed && video === this.pressedVideo && this.now() - this.pressedAt <= PRESS_SETTLED_MS) {
-      const landed = video?.currentTime ?? 0;
-      const moved = Math.abs(landed - this.pressedFrom);
-      if (moved >= MEANINGFUL_SEEK_S) {
-        this.forgetPress();
-        if (video && landed < this.pressedFrom) {
-          // The player can flash a stale prompt on load; a skip must never rewind.
-          this.scheduler.markSkipped(pressed, this.now(), this.pressedFrom);
-          video.currentTime = this.pressedFrom;
-        } else {
-          this.scheduler.markSkipped(pressed, this.now(), landed);
-        }
-        this.overlay?.hide();
-        this.syncRaf();
-        return;
+    const pressed = this.pressed;
+    const video = this.video;
+    const now = this.now();
+    const landed = video?.currentTime ?? 0;
+    if (!pressed || !video || now - pressed.at > PRESS_SETTLED_MS) {
+      this.pressed = null;
+    } else if (Math.abs(landed - pressed.from) >= MEANINGFUL_SEEK_S) {
+      this.pressed = null;
+      if (landed < pressed.from) {
+        // The player can flash a stale prompt on load; a skip must never rewind.
+        this.scheduler.markSkipped(pressed.kind, now, pressed.from);
+        video.currentTime = pressed.from;
+      } else {
+        this.scheduler.markSkipped(pressed.kind, now, landed);
       }
     }
-
-    if (!this.scheduler.peek()) return;
+    // A small seek keeps the press for its later `seeked`, but any seek restarts the countdown.
     this.scheduler.dropPending();
-    this.overlay?.hide();
+    this.clearFeedback();
+    this.activeTarget = null;
     this.syncRaf();
   };
 
-  private resetEpisode(): void {
-    // A press from the last episode must not steer the next one's resume seek.
-    this.forgetPress();
-    this.maskSuppressed = false;
-    this.unmask();
+  private resetEpisode = (): void => {
+    this.pressed = null;
     this.scheduler.reset();
     this.scanner.reset();
-    this.overlay?.hide();
+    this.hits = [];
     this.activeTarget = null;
-    this.lastRect = null;
     this.lastWakeAt = -Infinity;
-  }
+    this.clearFeedback();
+    this.syncRaf();
+  };
 
   private pump(): void {
     if (this.stopped) return;
     this.detectEpisodeChange();
+    const now = this.now();
+    this.hits = this.scanner.scan(this.deps.doc, now);
+    const result = this.scheduler.tick(this.hits, now, this.video?.currentTime, isPlaying(this.video));
+    this.wakePendingControl(now);
+    const hit = this.hits.find((hit) => hit.key === result.view?.key && hit.visible);
+    this.activeTarget = hit?.target ?? null;
 
-    this.hits = this.scanner.scan(this.deps.doc, this.now());
-    const sightings: Sighting[] = this.hits.map(({ key, kind, visible }) => ({
-      key,
-      kind,
-      visible,
-    }));
-    const video = this.deps.doc.querySelector('video');
-    const videoTime = video?.currentTime;
-    const result = this.scheduler.tick(sightings, this.now(), videoTime, isPlaying(video));
-
-    const ours = this.hits.find((hit) => this.scheduler.isHandling(hit, this.now(), videoTime));
-    const fadingAfterPress =
-      this.masked !== null && this.now() - this.pressedAt < MASK_HOLD_AFTER_PRESS_MS;
-    if (this.maskSuppressed) {
-      if (!fadingAfterPress) this.maskSuppressed = false;
-      this.unmask();
-    } else if (ours) {
-      this.mask(ours.target);
-    } else if (!fadingAfterPress) {
-      this.unmask();
+    if (!result.view || !hit) {
+      if (this.feedbackTimer === undefined) this.clearFeedback();
+      this.syncRaf();
+      return;
     }
 
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = undefined;
+    this.mask(hit.target);
+    const rect = rectOf(hit.target);
     if (result.click) {
-      const hit = this.hits.find((h) => h.key === result.click);
-      if (hit) {
-        this.lastRect = rectOf(hit.target);
-        this.activeTarget = hit.target;
-        if (result.view && result.view.totalMs > 0) {
-          this.overlay?.render(result.view, this.lastRect);
-        }
-        this.notePress(hit.kind);
-        this.press(hit.target);
-        if (result.view && result.view.totalMs === 0) {
-          this.overlay?.flash(hit.kind, this.lastRect);
-        } else {
-          setTimeout(() => {
-            if (!this.scheduler.peek()) this.overlay?.hide();
-          }, 220);
-        }
-      }
-      this.syncRaf();
-      return;
+      if (result.view.totalMs === 0) this.overlay?.flash(hit.kind, rect);
+      else this.overlay?.render(result.view, rect);
+      // Install cleanup before dispatching: the player's click handler may reset the episode.
+      this.feedbackTimer = setTimeout(() => this.clearFeedback(), MASK_HOLD_AFTER_PRESS_MS);
+      this.pressed = { kind: hit.kind, at: now, from: this.video?.currentTime ?? 0 };
+      pressElement(hit.target);
+    } else {
+      this.overlay?.render(result.view, rect);
     }
-
-    if (!result.view) {
-      this.activeTarget = null;
-      this.overlay?.hide();
-      this.syncRaf();
-      return;
-    }
-
-    const hit = this.hits.find((h) => h.key === result.view!.key);
-    if (!hit) {
-      this.syncRaf();
-      return;
-    }
-    if (result.view.phase === 'counting') this.wake(hit.target);
-    this.activeTarget = hit.target;
-    this.lastRect = rectOf(hit.target);
-    this.overlay?.render(result.view, this.lastRect);
     this.syncRaf();
   }
 
-  private wake(target: HTMLElement): void {
-    const now = this.now();
-    if (now - this.lastWakeAt < WAKE_INTERVAL_MS) return;
+  private wakePendingControl(now: number): void {
+    const pending = this.scheduler.peek();
+    const target = this.hits.find((hit) => hit.key === pending?.key)?.target;
+    // A faded control is woken right away so its paused countdown resumes without a gap.
+    const interval = this.scheduler.isPaused() ? PAUSED_WAKE_INTERVAL_MS : WAKE_INTERVAL_MS;
+    if (!target?.isConnected || now - this.lastWakeAt < interval) return;
     this.lastWakeAt = now;
     keepControlsAwake(target);
   }
 
-  private mask(el: HTMLElement): void {
-    if (this.masked === el) return;
+  private mask(target: HTMLElement): void {
+    if (this.masked?.target === target) return;
     this.unmask();
-    el.style.setProperty('clip-path', 'inset(100%)', 'important');
-    this.masked = el;
+    this.masked = {
+      target,
+      clip: target.style.getPropertyValue('clip-path'),
+      priority: target.style.getPropertyPriority('clip-path'),
+    };
+    target.style.setProperty('clip-path', 'inset(100%)', 'important');
   }
 
   private unmask(): void {
-    this.masked?.style.removeProperty('clip-path');
+    if (!this.masked) return;
+    const { target, clip, priority } = this.masked;
+    // Do not undo a newer style supplied by the player.
+    if (target.style.getPropertyValue('clip-path') === 'inset(100%)') {
+      if (clip) target.style.setProperty('clip-path', clip, priority);
+      else target.style.removeProperty('clip-path');
+    }
     this.masked = null;
   }
 
-  private notePress(kind: SegmentKind): void {
-    this.pressedKind = kind;
-    this.pressedAt = this.now();
-    this.pressedVideo = this.deps.doc.querySelector('video');
-    this.pressedFrom = this.pressedVideo?.currentTime ?? 0;
-  }
-
-  private forgetPress(): void {
-    this.pressedKind = null;
-    this.pressedVideo = null;
-  }
-
-  private press(target: HTMLElement): void {
-    if (this.visible(target)) {
-      pressElement(target);
-      return;
-    }
-    keepControlsAwake(target);
-    this.lastWakeAt = this.now();
-    setTimeout(() => {
-      if (this.stopped || !target.isConnected) return;
-      pressElement(target);
-    }, WAKE_SETTLE_MS);
+  private clearFeedback(): void {
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = undefined;
+    this.unmask();
+    this.overlay?.hide();
   }
 
   private syncRaf(): void {
-    const counting = this.scheduler.peek() !== null;
+    const counting = this.scheduler.countdown(this.now()) !== null && this.activeTarget !== null;
     if (counting && !this.raf) {
-      const frame = () => {
-        this.raf = 0;
-        if (this.stopped) return;
-        const pending = this.scheduler.peek();
-        if (!pending || !this.activeTarget?.isConnected) return;
-        const total = Math.max(0, pending.fireAt - pending.armedAt);
-        const now = this.now();
-        if (now >= pending.fireAt) {
-          this.pump();
-          return;
-        }
-        this.lastRect = rectOf(this.activeTarget);
-        this.overlay?.render(
-          {
-            key: pending.key,
-            kind: pending.kind,
-            phase: 'counting',
-            progress: total === 0 ? 1 : Math.min(1, (now - pending.armedAt) / total),
-            remainingMs: pending.fireAt - now,
-            totalMs: total,
-          },
-          this.lastRect,
-        );
-        this.raf = requestAnimationFrame(frame);
-      };
-      this.raf = requestAnimationFrame(frame);
+      this.raf = requestAnimationFrame(this.frame);
     } else if (!counting && this.raf) {
       cancelAnimationFrame(this.raf);
       this.raf = 0;
     }
   }
 
+  private frame = (): void => {
+    this.raf = 0;
+    if (this.stopped) return;
+    const view = this.scheduler.countdown(this.now());
+    if (!view || !this.activeTarget?.isConnected || !this.visible(this.activeTarget) || view.remainingMs === 0) {
+      this.pump();
+      return;
+    }
+    this.overlay?.render(view, rectOf(this.activeTarget));
+    this.raf = requestAnimationFrame(this.frame);
+  };
+
   private cancel(key: string): void {
-    this.maskSuppressed = true;
-    this.unmask();
-    this.scheduler.cancel(key, this.hits.find((h) => h.key === key)?.kind);
-    this.overlay?.hide();
+    this.scheduler.cancel(key, this.hits.find((hit) => hit.key === key)?.kind);
+    this.clearFeedback();
+    this.activeTarget = null;
     this.syncRaf();
   }
 }
 
 function isPlaying(video: HTMLVideoElement | null): boolean {
-  if (!video) return false;
-  return video.readyState >= 2 && !video.paused && !video.ended;
+  return !!video && video.readyState >= 2 && !video.paused && !video.ended && !video.seeking;
 }
 
 function rectOf(el: HTMLElement): OverlayRect {
-  const r = el.getBoundingClientRect();
-  return { top: r.top, left: r.left, width: r.width, height: r.height };
+  const { top, left, width, height } = el.getBoundingClientRect();
+  return { top, left, width, height };
 }
