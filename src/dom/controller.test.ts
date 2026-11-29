@@ -558,6 +558,22 @@ describe('SkipController: segment toggles', () => {
     rig.controller.stop();
   });
 
+  it('does not drag the next episode back to where the preview was skipped', async () => {
+    const rig = build({ delaySeconds: 0 });
+    rig.video.currentTime = 1452;
+    rig.show('Skip Preview');
+    await advance(200);
+    expect(rig.clicks).toEqual(['Skip Preview']);
+
+    // Autoplay loads the next episode, which resumes from its own watch history.
+    rig.endSegment();
+    rig.video.dispatchEvent(new Event('loadstart'));
+    rig.video.currentTime = 300;
+    rig.video.dispatchEvent(new Event('seeked'));
+    expect(rig.video.currentTime).toBe(300);
+    rig.controller.stop();
+  });
+
   it('counts the promo down like any other skip when instant ad skipping is off', async () => {
     const rig = build({ delaySeconds: 2, promoInstant: false });
     rig.show('Skip');

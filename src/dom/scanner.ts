@@ -56,13 +56,9 @@ function findShadowRoots(root: ParentNode, out: ShadowRoot[], depth = 0): void {
   }
 }
 
-/** A bare "Skip" only means a promo when it belongs to a video player. */
+/** A bare "Skip" only means a promo when it sits in Crunchyroll's player with the video. */
 function insidePlayer(el: HTMLElement): boolean {
-  const body = el.ownerDocument.body;
-  for (let node = el.parentElement; node && node !== body; node = node.parentElement) {
-    if (node.querySelector('video')) return true;
-  }
-  return false;
+  return el.closest('#player-container')?.querySelector('video') != null;
 }
 
 function labelOf(el: HTMLElement): string {
@@ -128,10 +124,11 @@ export class SkipScanner {
     for (const el of candidates) {
       const target = this.resolveTarget(el);
       if (seen.has(target)) continue;
-      // The clickable control's own label outranks a nested icon's tokens.
+      // The player puts one "skip-intro" icon on every pill, so tokens nested inside the
+      // control never name it; only the control itself or a wrapper around it can.
       const label = labelOf(target);
-      const kind =
-        classifyLabel(label) ?? classifyLabel(labelOf(el)) ?? classifyTokens(tokensOf(el), label);
+      const tokens = target.contains(el) ? tokensOf(target) : tokensOf(el);
+      const kind = classifyLabel(label) ?? classifyLabel(labelOf(el)) ?? classifyTokens(tokens, label);
       if (!kind) continue;
       if (kind === 'promo' && !insidePlayer(target)) continue;
 

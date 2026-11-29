@@ -20,13 +20,13 @@ const DENY = [
 ];
 
 const PATTERNS: ReadonlyArray<readonly [SegmentKind, RegExp]> = [
-  ['recap', /\brecap\b|previously on|\bpreviously\b|\bresumen\b/],
-  ['intro', /\bintro(duction)?\b|\bopening\b|\bop\b|\ba?bertura\b/],
-  ['outro', /\boutro\b|\bending\b|\bed\b|\bcredits\b|\bcreditos\b|\bcréditos\b/],
-  ['preview', /\bpreview\b|\bnext time\b|\bavance\b|\bpr[ée]via\b|\bvorschau\b|\baperçu\b|予告/],
+  ['recap', /\brecap\b|previously on|\bpreviously\b|\bresumen\b|\bréca?p|\brückblick\b|\briassunto\b|あらすじ|前回/],
+  ['outro', /\boutro\b|\bending\b|\bed\b|\bcredits\b|\bcr[ée]ditos\b|\bgénérique de fin\b|\babspann\b|\bsigla finale\b|\btitoli di coda\b|エンディング/],
+  ['intro', /\bintro(duction)?\b|\bopening\b|\bop\b|\ba?bertura\b|\bgénérique\b|\bvorspann\b|\bsigla\b|オープニング/],
+  ['preview', /\bpreview\b|\bnext time\b|\bavance\b|\bpr[ée]via\b|\bvorschau\b|\baperçu\b|\banteprima\b|予告/],
 ];
 
-const SKIP_VERB = /\bskip\b|\bsaltar\b|\bpular\b|\bpasser\b|\büberspringen\b|überspringen|スキップ/;
+const SKIP_VERB = /\bskip\b|\bsaltar\b|\bsalta\b|\bpular\b|\bpasser\b|überspringen|スキップ/;
 const SKIP_VERBS = new RegExp(SKIP_VERB.source, 'g');
 
 export function classifyLabel(raw: string | null | undefined): SegmentKind | null {

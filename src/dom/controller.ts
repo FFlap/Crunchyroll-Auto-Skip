@@ -38,6 +38,7 @@ export class SkipController {
   private pressedKind: SegmentKind | null = null;
   private pressedAt = 0;
   private pressedFrom = 0;
+  private pressedVideo: HTMLVideoElement | null = null;
   private masked: HTMLElement | null = null;
   private maskSuppressed = false;
   private lastWakeAt = -Infinity;
@@ -77,6 +78,7 @@ export class SkipController {
 
   stop(): void {
     this.stopped = true;
+    this.forgetPress();
     this.maskSuppressed = false;
     this.unmask();
     this.observer?.disconnect();
@@ -130,13 +132,14 @@ export class SkipController {
   }
 
   private handleSeek = (event: Event): void => {
+    if (this.stopped) return;
     const pressed = this.pressedKind;
-    if (pressed && this.now() - this.pressedAt <= PRESS_SETTLED_MS) {
-      const video = event.target as HTMLVideoElement | null;
+    const video = event.target as HTMLVideoElement | null;
+    if (pressed && video === this.pressedVideo && this.now() - this.pressedAt <= PRESS_SETTLED_MS) {
       const landed = video?.currentTime ?? 0;
       const moved = Math.abs(landed - this.pressedFrom);
       if (moved >= MEANINGFUL_SEEK_S) {
-        this.pressedKind = null;
+        this.forgetPress();
         if (video && landed < this.pressedFrom) {
           // The player can flash a stale prompt on load; a skip must never rewind.
           this.scheduler.markSkipped(pressed, this.now(), this.pressedFrom);
@@ -157,6 +160,8 @@ export class SkipController {
   };
 
   private resetEpisode(): void {
+    // A press from the last episode must not steer the next one's resume seek.
+    this.forgetPress();
     this.maskSuppressed = false;
     this.unmask();
     this.scheduler.reset();
@@ -256,7 +261,13 @@ export class SkipController {
   private notePress(kind: SegmentKind): void {
     this.pressedKind = kind;
     this.pressedAt = this.now();
-    this.pressedFrom = this.deps.doc.querySelector('video')?.currentTime ?? 0;
+    this.pressedVideo = this.deps.doc.querySelector('video');
+    this.pressedFrom = this.pressedVideo?.currentTime ?? 0;
+  }
+
+  private forgetPress(): void {
+    this.pressedKind = null;
+    this.pressedVideo = null;
   }
 
   private press(target: HTMLElement): void {

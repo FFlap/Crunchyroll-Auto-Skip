@@ -66,6 +66,22 @@ describe('classifyLabel', () => {
     expect(classifyLabel('Saltar resumen')).toBe('recap');
     expect(classifyLabel('Pular abertura')).toBe('intro');
   });
+
+  it.each([
+    ['オープニングをスキップ', 'intro'],
+    ['エンディングをスキップ', 'outro'],
+    ['予告をスキップ', 'preview'],
+    ['Salta sigla', 'intro'],
+    ['Salta sigla finale', 'outro'],
+    ['Salta anteprima', 'preview'],
+    ['Abspann überspringen', 'outro'],
+    ['Rückblick überspringen', 'recap'],
+    ['Passer le générique de fin', 'outro'],
+    ['Passer le récap', 'recap'],
+    ['Salta', 'promo'],
+  ] as const)('reads the translated label %s as %s', (label, kind) => {
+    expect(classifyLabel(label)).toBe(kind);
+  });
 });
 
 describe('classifyTokens', () => {

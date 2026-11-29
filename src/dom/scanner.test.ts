@@ -64,7 +64,7 @@ describe('SkipScanner', () => {
 
   // Markup as Crunchyroll's player renders its skip pill, icon test id included.
   const pill = (label: string) =>
-    `<div class="player"><video></video><button aria-label="${label}" class="kat:rounded-full">` +
+    `<div id="player-container"><video></video><button aria-label="${label}" class="kat:rounded-full">` +
     `<svg data-testid="skip-intro-icon"></svg><span>${label}</span></button></div>`;
 
   it('reads a promo pill as an ad, not the intro its icon is named after', () => {
@@ -84,8 +84,24 @@ describe('SkipScanner', () => {
     expect(scanner.scan(document).map((hit) => hit.kind)).toEqual([kind]);
   });
 
-  it('ignores a bare Skip outside the video player', () => {
-    mount('<div class="onboarding"><button>Skip</button></div><video></video>');
+  it('ignores a bare Skip outside the video player, even under a shared app root', () => {
+    mount(
+      `<div id="app">${pill('Skip Intro')}` +
+        '<div role="dialog" class="onboarding"><button>Skip</button></div></div>',
+    );
+    expect(scanner.scan(document).map((hit) => hit.kind)).toEqual(['intro']);
+  });
+
+  it.each([
+    ['オープニングをスキップ', 'intro'],
+    ['Salta', 'promo'],
+  ] as const)('reads the translated %s pill from its label, not the shared icon', (label, kind) => {
+    mount(pill(label));
+    expect(scanner.scan(document).map((hit) => hit.kind)).toEqual([kind]);
+  });
+
+  it('never reads the shared intro icon as the name of an unlabelled-language pill', () => {
+    mount(pill('Пропустить титры'));
     expect(scanner.scan(document)).toHaveLength(0);
   });
 
