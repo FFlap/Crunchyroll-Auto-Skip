@@ -19,6 +19,7 @@ const CLICKABLE_SELECTOR = 'button,[role="button"],a,[tabindex]';
 export type VisibilityProbe = (el: HTMLElement) => boolean;
 
 export const domVisibility: VisibilityProbe = (el) => {
+  if (!el.isConnected || el.matches(':disabled, [aria-disabled="true"]')) return false;
   const rect = el.getBoundingClientRect();
   if (rect.width < 8 || rect.height < 8) return false;
 
@@ -28,15 +29,18 @@ export const domVisibility: VisibilityProbe = (el) => {
   if (rect.top >= view.innerHeight || rect.left >= view.innerWidth) return false;
 
   let node: HTMLElement | null = el;
-  let depth = 0;
-  while (node && depth < 12) {
+  let opacity = 1;
+  while (node) {
     const style = view.getComputedStyle(node);
-    if (style.display === 'none' || style.visibility === 'hidden') return false;
-    if (Number.parseFloat(style.opacity || '1') < 0.15) return false;
+    if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+    if (node === el && style.pointerEvents === 'none') return false;
+    opacity *= Number.parseFloat(style.opacity || '1');
+    if (opacity < 0.15) return false;
+    if (node.hidden || style.contentVisibility === 'hidden') return false;
     if (node.getAttribute('aria-hidden') === 'true') return false;
     if (node.hasAttribute('inert')) return false;
-    node = node.parentElement;
-    depth += 1;
+    const root = node.getRootNode();
+    node = node.parentElement ?? (root instanceof ShadowRoot ? root.host as HTMLElement : null);
   }
   return true;
 };
@@ -75,28 +79,26 @@ function tokensOf(el: HTMLElement): string[] {
 
 /** Finds skip controls and assigns a stable key to each prompt. */
 export class SkipScanner {
-  private ids = new WeakMap<HTMLElement, number>();
-  private appearances = new WeakMap<HTMLElement, number>();
-  private wasVisible = new WeakMap<HTMLElement, boolean>();
-  private kinds = new WeakMap<HTMLElement, SegmentKind>();
-  private hiddenSince = new WeakMap<HTMLElement, number>();
+  private prompts = new WeakMap<HTMLElement, {
+    id: number;
+    appearance: number;
+    visible: boolean;
+    kind?: SegmentKind;
+    hiddenAt?: number;
+  }>();
   private nextId = 1;
   private probe: VisibilityProbe;
   private shadowRoots: ShadowRoot[] = [];
-  private shadowCheckedAt = 0;
+  private shadowCheckedAt = -Infinity;
 
   constructor(probe: VisibilityProbe = domVisibility) {
     this.probe = probe;
   }
 
   reset(): void {
-    this.ids = new WeakMap();
-    this.appearances = new WeakMap();
-    this.wasVisible = new WeakMap();
-    this.kinds = new WeakMap();
-    this.hiddenSince = new WeakMap();
+    this.prompts = new WeakMap();
     this.shadowRoots = [];
-    this.shadowCheckedAt = 0;
+    this.shadowCheckedAt = -Infinity;
   }
 
   scan(root: Document | ShadowRoot, now = Date.now()): ScanHit[] {
@@ -110,6 +112,7 @@ export class SkipScanner {
     const candidates: HTMLElement[] = [];
     for (const el of root.querySelectorAll<HTMLElement>(CANDIDATE_SELECTOR)) candidates.push(el);
     for (const shadow of this.shadowRoots) {
+      if (!shadow.host.isConnected) continue;
       for (const el of shadow.querySelectorAll<HTMLElement>(CANDIDATE_SELECTOR)) candidates.push(el);
     }
 
@@ -117,11 +120,12 @@ export class SkipScanner {
     const seen = new Set<HTMLElement>();
 
     for (const el of candidates) {
-      const kind = this.classify(el);
-      if (!kind) continue;
-
       const target = this.resolveTarget(el);
       if (seen.has(target)) continue;
+      // A stale icon or wrapper token must not override the button's current label.
+      const label = labelOf(target);
+      const kind = classifyLabel(label) ?? classifyTokens(tokensOf(el), label);
+      if (!kind) continue;
 
       const visible = this.probe(target);
       const key = this.keyFor(target, visible, kind, now);
@@ -136,44 +140,34 @@ export class SkipScanner {
     );
   }
 
-  private classify(el: HTMLElement): SegmentKind | null {
-    return classifyLabel(labelOf(el)) ?? classifyTokens(tokensOf(el));
-  }
-
   private resolveTarget(el: HTMLElement): HTMLElement {
-    const ancestor = el.closest?.(CLICKABLE_SELECTOR) as HTMLElement | null;
+    const ancestor = el.closest(CLICKABLE_SELECTOR) as HTMLElement | null;
     if (ancestor) return ancestor;
-    const descendant = el.querySelector?.(CLICKABLE_SELECTOR) as HTMLElement | null;
+    const descendant = el.querySelector(CLICKABLE_SELECTOR) as HTMLElement | null;
     return descendant ?? el;
   }
 
   private keyFor(el: HTMLElement, visible: boolean, kind: SegmentKind, now: number): string {
-    let id = this.ids.get(el);
-    if (id === undefined) {
-      id = this.nextId++;
-      this.ids.set(el, id);
-      this.appearances.set(el, 0);
+    let prompt = this.prompts.get(el);
+    if (!prompt) {
+      prompt = { id: this.nextId++, appearance: 0, visible: false };
+      this.prompts.set(el, prompt);
     }
 
-    const previously = this.wasVisible.get(el) ?? false;
-    // A reused element with a new label is a new prompt.
-    const kindChanged = this.kinds.get(el) !== kind;
-
-    if (!visible && previously) this.hiddenSince.set(el, now);
+    if (!visible && prompt.visible) prompt.hiddenAt = now;
 
     if (visible) {
-      const returning = !previously;
-      const hiddenAt = this.hiddenSince.get(el);
-      const flicker = returning && hiddenAt !== undefined && now - hiddenAt < REAPPEAR_MS;
-      if (kindChanged || (returning && !flicker)) {
-        this.appearances.set(el, (this.appearances.get(el) ?? 0) + 1);
+      const returning = !prompt.visible;
+      const flicker = returning && prompt.hiddenAt !== undefined && now - prompt.hiddenAt < REAPPEAR_MS;
+      if (prompt.kind !== kind || (returning && !flicker)) {
+        prompt.appearance += 1;
       }
     }
 
-    this.wasVisible.set(el, visible);
+    prompt.visible = visible;
     // Hidden controls can retain a stale label.
-    if (visible) this.kinds.set(el, kind);
+    if (visible) prompt.kind = kind;
 
-    return `${id}#${this.appearances.get(el) ?? 0}`;
+    return `${prompt.id}#${prompt.appearance}`;
   }
 }

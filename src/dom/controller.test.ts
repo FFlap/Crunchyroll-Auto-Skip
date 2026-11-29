@@ -38,6 +38,7 @@ const opacityVisibility: VisibilityProbe = (el) => {
 
 let clock = 0;
 const running: SkipController[] = [];
+const cleanups: Array<() => void> = [];
 
 async function advance(ms: number): Promise<void> {
   const step = 10;
@@ -72,10 +73,12 @@ function build(settings: Partial<Settings> = {}, series: SeriesRef | null = null
 
   const wakes: string[] = [];
   let segmentActive = false;
-  document.addEventListener('mousemove', () => {
+  const onMove = () => {
     wakes.push('mousemove');
     if (segmentActive) button.style.opacity = '1';
-  });
+  };
+  document.addEventListener('mousemove', onMove);
+  cleanups.push(() => document.removeEventListener('mousemove', onMove));
 
   const controller = new SkipController({
     doc: document,
@@ -135,6 +138,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  for (const cleanup of cleanups) cleanup();
+  cleanups.length = 0;
   for (const controller of running) controller.stop();
   running.length = 0;
   vi.useRealTimers();
@@ -257,6 +262,105 @@ describe('SkipController: cancelling', () => {
 });
 
 describe('SkipController: the flaky cases', () => {
+  it('can start twice and stop without leaving listeners or timers behind', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.controller.start();
+    expect(document.querySelectorAll('#crunchyroll-auto-skip-overlay')).toHaveLength(1);
+    rig.show('Skip Intro');
+    await advance(300);
+    const remove = vi.spyOn(rig.video, 'removeEventListener');
+    rig.controller.stop();
+    expect(remove.mock.calls.map(([name]) => name)).toEqual([
+      'loadstart', 'emptied', 'ended', 'seeking', 'seeked',
+    ]);
+    expect(vi.getTimerCount()).toBe(0);
+    await advance(4000);
+    expect(rig.clicks).toEqual([]);
+  });
+
+  it('clears the previous press before the next episode restores its playhead', async () => {
+    const rig = build({ delaySeconds: 0 });
+    rig.video.currentTime = 1400;
+    rig.show('Skip Credits');
+    await advance(100);
+    rig.endSegment();
+    rig.video.dispatchEvent(new Event('loadstart'));
+    rig.video.currentTime = 0;
+    rig.video.dispatchEvent(new Event('seeked'));
+    await advance(200);
+
+    rig.video.currentTime = 1400;
+    rig.show('Skip Credits');
+    await advance(100);
+    expect(rig.clicks).toEqual(['Skip Credits', 'Skip Credits']);
+  });
+
+  it('cancels a queued firing overlay when the player changes episodes synchronously', async () => {
+    const rig = build({ delaySeconds: 0 });
+    rig.button.addEventListener('click', () => {
+      rig.endSegment();
+      rig.video.dispatchEvent(new Event('loadstart'));
+    });
+    rig.show('Skip Credits');
+    await advance(100);
+    expect(rig.overlayVisible()).toBe(false);
+    expect(rig.button.style.clipPath).toBe('');
+    await advance(1000);
+    expect(rig.clicks).toEqual(['Skip Credits']);
+  });
+
+  it('drops a stale prompt that briefly appears while resuming mid-episode', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.video.currentTime = 600;
+    rig.show('Skip Intro');
+    await advance(100);
+    rig.endSegment();
+    await advance(800);
+
+    expect(rig.overlayVisible()).toBe(false);
+    await advance(4000);
+    expect(rig.clicks).toEqual([]);
+  });
+
+  it('does not carry credits into an autoplayed episode with a later intro', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.show('Skip Credits');
+    await advance(200);
+    rig.video.dispatchEvent(new Event('loadstart'));
+    rig.video.currentTime = 0;
+    await advance(100);
+    rig.endSegment();
+    await advance(800);
+
+    expect(rig.overlayVisible()).toBe(false);
+    await advance(4000);
+    expect(rig.clicks).toEqual([]);
+
+    rig.show('Skip Intro');
+    await advance(3300);
+    expect(rig.clicks).toEqual(['Skip Intro']);
+  });
+
+  it('releases the native button when click retries are exhausted', async () => {
+    const rig = build({ delaySeconds: 0 });
+    rig.show('Skip Intro');
+    await advance(3000);
+
+    expect(rig.clicks).toHaveLength(3);
+    expect(rig.button.style.clipPath).toBe('');
+  });
+
+  it('restores the player’s original clip style after cancellation', async () => {
+    const rig = build({ delaySeconds: 3 });
+    rig.button.style.setProperty('clip-path', 'inset(0px)', 'important');
+    rig.show('Skip Intro');
+    await advance(300);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+
+    expect(rig.button.style.clipPath).toBe('inset(0px)');
+    expect(rig.button.style.getPropertyPriority('clip-path')).toBe('important');
+  });
+
   it('handles the same button being re-shown for the next segment', async () => {
     const rig = build({ delaySeconds: 1 });
 
@@ -302,7 +406,7 @@ describe('SkipController: the flaky cases', () => {
     await advance(60);
     expect(rig.clicks).toHaveLength(1);
 
-    await advance(1000);
+    await advance(500);
     expect(rig.clicks).toHaveLength(2);
 
     await advance(1000);
@@ -385,7 +489,7 @@ describe('SkipController: the flaky cases', () => {
     await advance(100);
     rig.hide();
 
-    await advance(1600);
+    await advance(1100);
     expect(rig.clicks).toEqual(['Skip Intro']);
     rig.controller.stop();
   });

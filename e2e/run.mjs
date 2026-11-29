@@ -336,6 +336,57 @@ test('still works after a page reload mid-episode', async () => {
   log(`after reload, intro -> t=${landed.toFixed(1)}`);
 });
 
+async function expectNoCountdown() {
+  const deadline = Date.now() + 4000;
+  while (Date.now() < deadline) {
+    const overlay = await overlayState(page);
+    if (overlay.hidden === false && overlay.phase === 'counting' && Number(overlay.opacity) > 0.15) {
+      throw new Error(`countdown outside a segment: ${JSON.stringify(overlay)}`);
+    }
+    await page.waitForTimeout(100);
+  }
+}
+
+test('no phantom countdown after a reload outside every skip segment', async () => {
+  const episode = byNumber(515);
+  await setSettings(page, extId, DEFAULTS);
+  await open(episode);
+  await playFrom(page, 600);
+  await page.waitForTimeout(3000);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await waitForPlayer(page, 90000);
+  await playFrom(page, null);
+  const { t } = await videoTime(page);
+  const insideSegment = Object.values(episode.segments).some(
+    (segment) => t >= segment.start - 5 && t <= segment.end + 5,
+  );
+  if (t < episode.segments.intro.end + 5 || insideSegment) {
+    throw new Error(`reload did not resume outside the skip segments (t=${t})`);
+  }
+  await expectNoCountdown();
+  log(`resumed mid-episode at t=${t.toFixed(1)} without a countdown`);
+});
+
+test('no phantom countdown before a delayed intro after autoplay', async () => {
+  const from = byNumber(514);
+  const to = byNumber(515);
+  await setSettings(page, extId, DEFAULTS);
+  await open(from);
+  await playFrom(page, Math.max(0, (await videoTime(page)).dur - 6));
+  await waitFor(async () => page.url().includes(to.id), {
+    timeout: 120000,
+    interval: 500,
+    label: `autoplay to E${to.number}`,
+  });
+  await waitForPlayer(page, 90000);
+  await playFrom(page, null);
+  const { t } = await videoTime(page);
+  if (t >= to.segments.intro.start - 5) throw new Error(`autoplay did not land before the intro (t=${t})`);
+  await expectNoCountdown();
+  const landed = await expectSkip(to, 'intro');
+  log(`autoplay starts without a countdown; later intro skips to t=${landed.toFixed(1)}`);
+});
+
 test('still works after Crunchyroll\'s own Next Episode button', async () => {
   const from = byNumber(504);
   const to = byNumber(505);

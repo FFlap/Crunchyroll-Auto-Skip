@@ -39,8 +39,12 @@ export function classifyLabel(raw: string | null | undefined): SegmentKind | nul
   return null;
 }
 
-/** Falls back to class and test-id tokens when the accessible label is empty. */
-export function classifyTokens(tokens: readonly (string | null | undefined)[]): SegmentKind | null {
+/** Falls back to tokens for empty or translated labels, but never overrides an excluded action. */
+export function classifyTokens(
+  tokens: readonly (string | null | undefined)[],
+  label = '',
+): SegmentKind | null {
+  if (DENY.some((deny) => deny.test(normaliseLabel(label)))) return null;
   const joined = normaliseLabel(tokens.filter(Boolean).join(' '));
   if (!joined) return null;
   if (!/\bskip\b/.test(joined)) return null;

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SkipScanner } from './scanner';
+import { domVisibility, SkipScanner } from './scanner';
 import type { VisibilityProbe } from './scanner';
 
 const fakeVisibility: VisibilityProbe = (el) => el.dataset.visible !== 'false';
@@ -41,6 +41,16 @@ describe('SkipScanner', () => {
     expect(scanner.scan(document)).toHaveLength(0);
   });
 
+  it('does not treat a reused next-episode button as an intro because of stale tokens', () => {
+    mount('<button class="skip-intro" aria-label="Next Episode"><span data-testid="skip-intro-icon"></span></button>');
+    expect(scanner.scan(document)).toHaveLength(0);
+  });
+
+  it('keeps token fallback for translated labels', () => {
+    mount('<button data-testid="skip-intro-button">Passer le générique</button>');
+    expect(scanner.scan(document)[0]?.kind).toBe('intro');
+  });
+
   it('resolves an inner label up to the element that takes the click', () => {
     mount('<div role="button" id="ctl"><span class="label">Skip Recap</span></div>');
     const hits = scanner.scan(document);
@@ -67,9 +77,76 @@ describe('SkipScanner', () => {
     document.body.appendChild(host);
     host.attachShadow({ mode: 'open' }).innerHTML = '<button>Skip Intro</button>';
 
-    const hits = scanner.scan(document);
+    const hits = scanner.scan(document, 0);
     expect(hits).toHaveLength(1);
     expect(hits[0]?.kind).toBe('intro');
+  });
+
+  it('ignores cached shadow roots once their host is removed', () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    host.attachShadow({ mode: 'open' }).innerHTML = '<button>Skip Intro</button>';
+    expect(scanner.scan(document, 0)).toHaveLength(1);
+    host.remove();
+    expect(scanner.scan(document, 100)).toHaveLength(0);
+  });
+});
+
+describe('real DOM visibility', () => {
+  let button: HTMLButtonElement;
+
+  beforeEach(() => {
+    mount('<div id="parent"><button>Skip Intro</button></div>');
+    button = document.querySelector('button')!;
+    button.getBoundingClientRect = () => ({
+      top: 20, left: 20, right: 140, bottom: 60, width: 120, height: 40,
+      x: 20, y: 20, toJSON: () => ({}),
+    });
+  });
+
+  it('accepts an available skip control', () => {
+    expect(domVisibility(button)).toBe(true);
+  });
+
+  it.each([
+    'pointer-events: none', 'opacity: 0', 'visibility: collapse', 'display: none',
+    'content-visibility: hidden',
+  ])('rejects a control with %s', (style) => {
+    button.style.cssText = style;
+    expect(domVisibility(button)).toBe(false);
+  });
+
+  it.each(['hidden', 'disabled', 'aria-disabled', 'inert'])('rejects %s controls', (attribute) => {
+    button.setAttribute(attribute, 'true');
+    expect(domVisibility(button)).toBe(false);
+  });
+
+  it('rejects a disconnected control even if its geometry is stale', () => {
+    button.remove();
+    expect(domVisibility(button)).toBe(false);
+  });
+
+  it('checks ancestors beyond the former twelve-level limit', () => {
+    for (let index = 0; index < 14; index += 1) {
+      const wrapper = document.createElement('div');
+      button.replaceWith(wrapper);
+      wrapper.appendChild(button);
+    }
+    document.getElementById('parent')!.hidden = true;
+    expect(domVisibility(button)).toBe(false);
+  });
+
+  it('checks visibility across shadow hosts', () => {
+    const parent = document.getElementById('parent')!;
+    parent.attachShadow({ mode: 'open' }).appendChild(button);
+    parent.style.opacity = '0';
+    expect(domVisibility(button)).toBe(false);
+  });
+
+  it('combines opacity from the control and its ancestors', () => {
+    button.style.opacity = '0.3';
+    document.getElementById('parent')!.style.opacity = '0.3';
+    expect(domVisibility(button)).toBe(false);
   });
 });
 

@@ -16,6 +16,8 @@ export default defineContentScript({
 
   async main() {
     const me = `${Date.now()}:${Math.random()}`;
+    const lifetime = new AbortController();
+    let watchTimer: ReturnType<typeof setTimeout> | undefined;
     let retired = false;
     let controller: SkipController | null = null;
     let onStorage: ((changes: Record<string, { newValue?: unknown }>, area: string) => void) | null =
@@ -24,6 +26,8 @@ export default defineContentScript({
 
     const retire = () => {
       retired = true;
+      lifetime.abort();
+      clearTimeout(watchTimer);
       controller?.stop();
       controller = null;
       try {
@@ -34,7 +38,7 @@ export default defineContentScript({
 
     window.addEventListener(TAKEOVER, (event) => {
       if ((event as CustomEvent<string>).detail !== me) retire();
-    });
+    }, { signal: lifetime.signal });
     window.dispatchEvent(new CustomEvent(TAKEOVER, { detail: me }));
 
     const settings = await loadSettings(browser.storage.local);
@@ -72,11 +76,11 @@ export default defineContentScript({
         hunting = !series && isShowPage(location.pathname);
       }
 
-      setTimeout(watch, navigated || hunting ? SEARCHING_MS : SETTLED_MS);
+      watchTimer = setTimeout(watch, navigated || hunting ? SEARCHING_MS : SETTLED_MS);
     };
-    if (metaSource()) setTimeout(watch, SEARCHING_MS);
+    if (metaSource()) watchTimer = setTimeout(watch, SEARCHING_MS);
 
-    await waitForPlayerFrame();
+    await waitForPlayerFrame(lifetime.signal);
     if (!retired) live.start();
   },
 });
@@ -103,16 +107,13 @@ function readSeries(): SeriesRef | null {
   }
 }
 
-function waitForPlayerFrame(): Promise<void> {
-  if (document.querySelector('video')) return Promise.resolve();
+function waitForPlayerFrame(signal: AbortSignal): Promise<void> {
+  if (signal.aborted || document.querySelector('video')) return Promise.resolve();
 
   return new Promise((resolve) => {
-    let settled = false;
     const done = () => {
-      if (settled) return;
-      settled = true;
-      clearInterval(poll);
       observer.disconnect();
+      signal.removeEventListener('abort', done);
       resolve();
     };
 
@@ -121,15 +122,8 @@ function waitForPlayerFrame(): Promise<void> {
     };
 
     const observer = new MutationObserver(check);
-    const startObserving = () => {
-      if (document.documentElement) {
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-      }
-    };
-    startObserving();
-    document.addEventListener('DOMContentLoaded', startObserving, { once: true });
-
-    const poll = setInterval(check, 500);
+    observer.observe(document, { childList: true, subtree: true });
+    signal.addEventListener('abort', done, { once: true });
     check();
   });
 }

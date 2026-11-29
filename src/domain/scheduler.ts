@@ -1,16 +1,19 @@
 import { isSegmentEnabled } from './classify';
-import type { ActiveRules, SegmentKind, Sighting, TickResult } from './types';
+import type { ActiveRules, CountdownView, SegmentKind, Sighting, TickResult } from './types';
 
 export const RETRY_AFTER_MS = 500;
 export const MAX_ATTEMPTS = 3;
 export const SKIPPED_COOLDOWN_MS = 5000;
 const MEMORY_LIMIT = 60;
+// Allow the controller to wake faded controls without restarting the delay.
+export const HIDDEN_GRACE_MS = 750;
 
 interface Pending {
   key: string;
   kind: SegmentKind;
   armedAt: number;
   fireAt: number;
+  hiddenAt?: number;
 }
 
 interface SkipRecord {
@@ -74,6 +77,20 @@ export class SkipScheduler {
     return this.pending;
   }
 
+  countdown(now: number): CountdownView | null {
+    const pending = this.pending;
+    if (!pending || pending.hiddenAt !== undefined) return null;
+    const totalMs = Math.max(0, pending.fireAt - pending.armedAt);
+    return {
+      key: pending.key,
+      kind: pending.kind,
+      phase: 'counting',
+      progress: totalMs === 0 ? 1 : Math.min(1, Math.max(0, (now - pending.armedAt) / totalMs)),
+      remainingMs: Math.max(0, pending.fireAt - now),
+      totalMs,
+    };
+  }
+
   tick(
     sightings: readonly Sighting[],
     now: number,
@@ -89,9 +106,7 @@ export class SkipScheduler {
       if (!sighting.visible) continue;
       const record = this.clicks.get(sighting.key);
       if (!record) continue;
-      if (!isSegmentEnabled(sighting.kind, this.settings)) continue;
-      if (this.isCancelled(sighting)) continue;
-      if (this.isRetired(sighting, now, videoTime)) continue;
+      if (!playing || !this.canHandle(sighting, now, videoTime)) continue;
       if (record.attempts >= MAX_ATTEMPTS) continue;
       if (now - record.at < RETRY_AFTER_MS) continue;
 
@@ -111,21 +126,26 @@ export class SkipScheduler {
     }
 
     if (this.pending) {
-      const still = sightings.find((s) => s.key === this.pending!.key);
+      const pending = this.pending;
+      const still = sightings.find((s) => s.key === pending.key && s.kind === pending.kind);
       const valid =
         still !== undefined &&
-        isSegmentEnabled(still.kind, this.settings) &&
-        !this.isCancelled(still);
-      if (!valid) this.pending = null;
+        this.canHandle(still, now, videoTime);
+      if (!valid) {
+        this.pending = null;
+      } else if (still.visible) {
+        delete pending.hiddenAt;
+      } else {
+        pending.hiddenAt ??= now;
+        if (now - pending.hiddenAt >= HIDDEN_GRACE_MS) this.pending = null;
+      }
     }
 
     if (!this.pending && playing) {
       const next = sightings.find(
         (s) =>
           s.visible &&
-          isSegmentEnabled(s.kind, this.settings) &&
-          !this.isCancelled(s) &&
-          !this.isRetired(s, now, videoTime) &&
+          this.canHandle(s, now, videoTime) &&
           !this.clicks.has(s.key),
       );
       if (next) {
@@ -134,7 +154,7 @@ export class SkipScheduler {
     }
 
     const pending = this.pending;
-    if (!pending) return EMPTY;
+    if (!pending || pending.hiddenAt !== undefined) return EMPTY;
 
     const totalMs = Math.max(0, pending.fireAt - pending.armedAt);
 
@@ -155,17 +175,9 @@ export class SkipScheduler {
       };
     }
 
-    const elapsed = now - pending.armedAt;
     return {
       click: null,
-      view: {
-        key: pending.key,
-        kind: pending.kind,
-        phase: 'counting',
-        progress: totalMs === 0 ? 1 : Math.min(1, Math.max(0, elapsed / totalMs)),
-        remainingMs: Math.max(0, pending.fireAt - now),
-        totalMs,
-      },
+      view: this.countdown(now),
     };
   }
 
@@ -174,7 +186,7 @@ export class SkipScheduler {
     if (this.pending?.kind === kind) this.pending = null;
   }
 
-  isHandling(sighting: Sighting, now: number, videoTime?: number): boolean {
+  private canHandle(sighting: Sighting, now: number, videoTime?: number): boolean {
     if (!this.settings.enabled) return false;
     if (!isSegmentEnabled(sighting.kind, this.settings)) return false;
     return !this.isCancelled(sighting) && !this.isRetired(sighting, now, videoTime);
