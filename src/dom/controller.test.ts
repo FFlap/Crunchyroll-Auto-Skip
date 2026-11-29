@@ -509,6 +509,24 @@ describe('SkipController: the flaky cases', () => {
     rig.controller.stop();
   });
 
+  it('restarts a new countdown on a small seek soon after the previous press', async () => {
+    const rig = build({ delaySeconds: 1 });
+    rig.show('Skip Recap');
+    await advance(1100);
+    expect(rig.clicks).toEqual(['Skip Recap']);
+
+    rig.show('Skip Intro');
+    await advance(300);
+    rig.video.currentTime += 0.5;
+    rig.video.dispatchEvent(new Event('seeking'));
+    await advance(800);
+    expect(rig.clicks).toEqual(['Skip Recap']);
+
+    await advance(400);
+    expect(rig.clicks).toEqual(['Skip Recap', 'Skip Intro']);
+    rig.controller.stop();
+  });
+
   it('drops the countdown if the user skips manually first', async () => {
     const rig = build({ delaySeconds: 5 });
     rig.show('Skip Intro');

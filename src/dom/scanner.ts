@@ -1,4 +1,4 @@
-import { classifyLabel, classifyTokens } from '../domain/classify';
+import { classifyLabel, classifyTokens, isDeniedLabel } from '../domain/classify';
 import type { SegmentKind, Sighting } from '../domain/types';
 
 export interface ScanHit extends Sighting {
@@ -130,6 +130,8 @@ export class SkipScanner {
       // The player puts one "skip-intro" icon on every pill, so tokens nested inside the
       // control never name it; only the control itself or a wrapper around it can.
       const label = labelOf(target);
+      // The control's own label decides first: a nested "Skip Intro" never makes Next Episode safe.
+      if (isDeniedLabel(label)) continue;
       const tokens = target.contains(el) ? tokensOf(target) : tokensOf(el);
       const kind = classifyLabel(label) ?? classifyLabel(labelOf(el)) ?? classifyTokens(tokens, label);
       if (!kind) continue;

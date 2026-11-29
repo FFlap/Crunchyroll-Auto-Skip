@@ -46,6 +46,11 @@ describe('SkipScanner', () => {
     expect(scanner.scan(document)).toHaveLength(0);
   });
 
+  it('never presses a Next Episode button that wraps a stale Skip Intro label', () => {
+    mount('<button aria-label="Next episode"><span class="skip-intro">Skip Intro</span></button>');
+    expect(scanner.scan(document)).toHaveLength(0);
+  });
+
   it('keeps token fallback for translated labels', () => {
     mount('<button data-testid="skip-intro-button">Passer le générique</button>');
     expect(scanner.scan(document)[0]?.kind).toBe('intro');

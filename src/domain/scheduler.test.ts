@@ -223,7 +223,8 @@ describe('SkipScheduler resilience', () => {
   it('pauses the countdown while a briefly faded control wakes', () => {
     const scheduler = make({ delaySeconds: 8 });
     scheduler.tick([intro()], 0);
-    scheduler.tick([faded(intro())], 2000);
+    scheduler.tick([intro()], 2000);
+    scheduler.tick([faded(intro())], 2010);
     expect(scheduler.isPaused()).toBe(true);
     const resumed = scheduler.tick([intro()], 2000 + HIDDEN_GRACE_MS - 1).view;
     expect(scheduler.isPaused()).toBe(false);
@@ -236,10 +237,30 @@ describe('SkipScheduler resilience', () => {
   it('never fires the moment a control returns after fading near its deadline', () => {
     const scheduler = make({ delaySeconds: 3 });
     scheduler.tick([intro()], 0);
-    expect(scheduler.tick([faded(intro())], 2900).click).toBeNull();
+    scheduler.tick([intro()], 2900);
+    expect(scheduler.tick([faded(intro())], 2910).click).toBeNull();
     expect(scheduler.tick([intro()], 3500).click).toBeNull();
     expect(scheduler.tick([intro()], 3500).view?.remainingMs).toBe(100);
     expect(scheduler.tick([intro()], 3600).click).toBe('a#1');
+  });
+
+  it('times a fade from the last visible tick so the deadline cannot pass between samples', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([intro()], 2990);
+    expect(scheduler.tick([faded(intro())], 3005).click).toBeNull();
+    expect(scheduler.tick([intro()], 3200).click).toBeNull();
+    expect(scheduler.tick([intro()], 3200).view?.remainingMs).toBe(10);
+    expect(scheduler.tick([intro()], 3210).click).toBe('a#1');
+  });
+
+  it('restarts the countdown when a control returns after the grace window, even unsampled', () => {
+    const scheduler = make({ delaySeconds: 3 });
+    scheduler.tick([intro()], 0);
+    scheduler.tick([faded(intro())], 2900);
+    const view = scheduler.tick([intro()], 2900 + HIDDEN_GRACE_MS + 60).view;
+    expect(view?.remainingMs).toBe(3000);
+    expect(scheduler.isPaused()).toBe(false);
   });
 
   it('drops a hidden prompt whose label changed underneath its stable key', () => {
