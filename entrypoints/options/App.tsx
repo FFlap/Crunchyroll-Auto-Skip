@@ -59,7 +59,7 @@ export function App() {
     <div className="page" style={{ opacity: loaded ? 1 : 0 }}>
       <header className="masthead">
         <div className="masthead-inner">
-          <img src="/icon/128.png" alt="" width={30} height={30} />
+          <img src="/icon/white-icon.png" alt="" width={30} height={30} />
           <div>
             <h1>Crunchyroll Auto Skip</h1>
             <p className="tagline">Settings</p>

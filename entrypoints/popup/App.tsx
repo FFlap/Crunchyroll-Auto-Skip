@@ -124,7 +124,7 @@ function Header() {
   return (
     <header className="flex items-center gap-3 border-b border-hairline-soft px-5 py-4">
       <img
-        src="/icon/128.png"
+        src="/icon/white-icon.png"
         alt=""
         width={26}
         height={26}
