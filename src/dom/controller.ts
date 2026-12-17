@@ -14,6 +14,8 @@ const MEANINGFUL_SEEK_S = 1;
 const WAKE_INTERVAL_MS = 500;
 const PAUSED_WAKE_INTERVAL_MS = 100;
 const MASK_HOLD_AFTER_PRESS_MS = 500;
+/** A skip that lands this close to the end has skipped to the end of the episode. */
+const END_SLACK_S = 1.5;
 
 interface ControllerDeps {
   doc: Document;
@@ -38,6 +40,7 @@ export class SkipController {
   private pressed: { kind: SegmentKind; at: number; from: number } | null = null;
   private masked: { target: HTMLElement; clip: string; priority: string } | null = null;
   private lastWakeAt = -Infinity;
+  private skippedToEndAt: number | null = null;
   private readonly visible: VisibilityProbe;
   private video: HTMLVideoElement | null = null;
   private stopped = true;
@@ -154,6 +157,7 @@ export class SkipController {
         video.currentTime = pressed.from;
       } else {
         this.scheduler.markSkipped(pressed.kind, now, landed);
+        if (nearEnd(video, landed)) this.skippedToEndAt = now;
       }
     }
     // A small seek keeps the press for its later `seeked`, but any seek restarts the countdown.
@@ -165,6 +169,7 @@ export class SkipController {
 
   private resetEpisode = (): void => {
     this.pressed = null;
+    this.skippedToEndAt = null;
     this.scheduler.reset();
     this.scanner.reset();
     this.hits = [];
@@ -178,6 +183,7 @@ export class SkipController {
     if (this.stopped) return;
     this.detectEpisodeChange();
     const now = this.now();
+    this.playOutEnding(now);
     this.hits = this.scanner.scan(this.deps.doc, now);
     const result = this.scheduler.tick(this.hits, now, this.video?.currentTime, isPlaying(this.video));
     this.wakePendingControl(now);
@@ -205,6 +211,27 @@ export class SkipController {
       this.overlay?.render(result.view, rect);
     }
     this.syncRaf();
+  }
+
+  /**
+   * Crunchyroll pauses a skip that lands on the episode's last frame, so the video never ends
+   * and autoplay never starts. Playing that frame out lets the player move on as usual.
+   */
+  private playOutEnding(now: number): void {
+    const at = this.skippedToEndAt;
+    const video = this.video;
+    if (at === null) return;
+    if (!video || video.ended || now - at > PRESS_SETTLED_MS || !nearEnd(video, video.currentTime)) {
+      this.skippedToEndAt = null;
+      return;
+    }
+    if (!video.paused || video.seeking) return;
+    this.skippedToEndAt = null;
+    try {
+      void video.play()?.catch(() => {});
+    } catch {
+      // Autoplay is the player's job; a refused play only leaves the episode paused.
+    }
   }
 
   private wakePendingControl(now: number): void {
@@ -278,6 +305,10 @@ export class SkipController {
 
 function isPlaying(video: HTMLVideoElement | null): boolean {
   return !!video && video.readyState >= 2 && !video.paused && !video.ended && !video.seeking;
+}
+
+function nearEnd(video: HTMLVideoElement, time: number): boolean {
+  return Number.isFinite(video.duration) && video.duration - time <= END_SLACK_S;
 }
 
 function rectOf(el: HTMLElement): OverlayRect {
