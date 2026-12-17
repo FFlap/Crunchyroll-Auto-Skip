@@ -621,6 +621,96 @@ describe('SkipController: the flaky cases', () => {
   });
 });
 
+describe('SkipController: skipping to the end of the episode', () => {
+  function atCredits(rig: ReturnType<typeof build>, { landAt = 1419.95, pauseOnSkip = true } = {}) {
+    let paused = false;
+    const plays: number[] = [];
+    Object.defineProperty(rig.video, 'duration', { get: () => 1420.03, configurable: true });
+    Object.defineProperty(rig.video, 'paused', { get: () => paused, configurable: true });
+    rig.video.play = () => {
+      plays.push(rig.video.currentTime);
+      paused = false;
+      return Promise.resolve();
+    };
+    rig.video.currentTime = 1330;
+    // Crunchyroll's own Skip Credits pauses, seeks to the last frame, and stays paused there.
+    rig.button.addEventListener('click', () => {
+      paused ||= pauseOnSkip;
+      rig.video.currentTime = landAt;
+      rig.video.dispatchEvent(new Event('seeking'));
+      rig.video.dispatchEvent(new Event('seeked'));
+    });
+    const setPaused = (value: boolean) => {
+      paused = value;
+    };
+    return { plays, setPaused };
+  }
+
+  it('plays out the last frame so autoplay can start the next episode', async () => {
+    const rig = build({ delaySeconds: 0 });
+    const { plays } = atCredits(rig);
+    rig.show('Skip Credits');
+    await advance(600);
+
+    expect(rig.clicks).toEqual(['Skip Credits']);
+    expect(plays).toEqual([1419.95]);
+    rig.controller.stop();
+  });
+
+  it('leaves a paused video alone when the skip lands mid-episode', async () => {
+    const rig = build({ delaySeconds: 0 });
+    const { plays } = atCredits(rig, { landAt: 1400 });
+    rig.show('Skip Credits');
+    await advance(600);
+
+    expect(rig.clicks).toEqual(['Skip Credits']);
+    expect(plays).toEqual([]);
+    rig.controller.stop();
+  });
+
+  it('stays paused when the user paused before the countdown ran out', async () => {
+    const rig = build({ delaySeconds: 2 });
+    const { plays, setPaused } = atCredits(rig);
+    rig.show('Skip Credits');
+    await advance(300);
+    setPaused(true);
+    await advance(2500);
+
+    expect(rig.clicks).toEqual(['Skip Credits']);
+    expect(plays).toEqual([]);
+    rig.controller.stop();
+  });
+
+  it('respects a pause the user makes after playback carried on from the skip', async () => {
+    const rig = build({ delaySeconds: 0 });
+    const { plays, setPaused } = atCredits(rig, { landAt: 1418.8, pauseOnSkip: false });
+    rig.show('Skip Credits');
+    await advance(300);
+    expect(rig.clicks).toEqual(['Skip Credits']);
+
+    rig.video.currentTime = 1419.3;
+    setPaused(true);
+    await advance(600);
+
+    expect(plays).toEqual([]);
+    rig.controller.stop();
+  });
+
+  it('does nothing once the extension is switched off', async () => {
+    const rig = build({ delaySeconds: 0 });
+    const { plays } = atCredits(rig);
+    rig.button.addEventListener('click', () => {
+      rig.controller.updateSettings({ ...DEFAULT_SETTINGS, enabled: false });
+    });
+    rig.show('Skip Credits');
+    await advance(600);
+
+    expect(rig.clicks).toEqual(['Skip Credits']);
+    expect(plays).toEqual([]);
+    rig.controller.stop();
+  });
+});
+
 describe('SkipController: segment toggles', () => {
   it.each([
     ['Skip Recap', 'skipRecap'],
