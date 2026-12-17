@@ -16,6 +16,7 @@ const PAUSED_WAKE_INTERVAL_MS = 100;
 const MASK_HOLD_AFTER_PRESS_MS = 500;
 /** A skip that lands this close to the end has skipped to the end of the episode. */
 const END_SLACK_S = 1.5;
+const PLAYED_ON_S = 0.25;
 
 interface ControllerDeps {
   doc: Document;
@@ -37,10 +38,10 @@ export class SkipController {
   private hits: ScanHit[] = [];
   private activeTarget: HTMLElement | null = null;
   private lastUrl: string;
-  private pressed: { kind: SegmentKind; at: number; from: number } | null = null;
+  private pressed: { kind: SegmentKind; at: number; from: number; playing: boolean } | null = null;
   private masked: { target: HTMLElement; clip: string; priority: string } | null = null;
   private lastWakeAt = -Infinity;
-  private skippedToEndAt: number | null = null;
+  private skippedToEnd: { at: number; landed: number } | null = null;
   private readonly visible: VisibilityProbe;
   private video: HTMLVideoElement | null = null;
   private stopped = true;
@@ -157,7 +158,7 @@ export class SkipController {
         video.currentTime = pressed.from;
       } else {
         this.scheduler.markSkipped(pressed.kind, now, landed);
-        if (nearEnd(video, landed)) this.skippedToEndAt = now;
+        if (pressed.playing && nearEnd(video, landed)) this.skippedToEnd = { at: now, landed };
       }
     }
     // A small seek keeps the press for its later `seeked`, but any seek restarts the countdown.
@@ -169,7 +170,7 @@ export class SkipController {
 
   private resetEpisode = (): void => {
     this.pressed = null;
-    this.skippedToEndAt = null;
+    this.skippedToEnd = null;
     this.scheduler.reset();
     this.scanner.reset();
     this.hits = [];
@@ -205,7 +206,12 @@ export class SkipController {
       else this.overlay?.render(result.view, rect);
       // Install cleanup before dispatching: the player's click handler may reset the episode.
       this.feedbackTimer = setTimeout(() => this.clearFeedback(), MASK_HOLD_AFTER_PRESS_MS);
-      this.pressed = { kind: hit.kind, at: now, from: this.video?.currentTime ?? 0 };
+      this.pressed = {
+        kind: hit.kind,
+        at: now,
+        from: this.video?.currentTime ?? 0,
+        playing: isPlaying(this.video),
+      };
       pressElement(hit.target);
     } else {
       this.overlay?.render(result.view, rect);
@@ -218,15 +224,23 @@ export class SkipController {
    * and autoplay never starts. Playing that frame out lets the player move on as usual.
    */
   private playOutEnding(now: number): void {
-    const at = this.skippedToEndAt;
+    const skipped = this.skippedToEnd;
     const video = this.video;
-    if (at === null) return;
-    if (!video || video.ended || now - at > PRESS_SETTLED_MS || !nearEnd(video, video.currentTime)) {
-      this.skippedToEndAt = null;
+    if (!skipped) return;
+    if (
+      !video ||
+      video.ended ||
+      !this.deps.settings.enabled ||
+      now - skipped.at > PRESS_SETTLED_MS ||
+      !nearEnd(video, video.currentTime) ||
+      // Playback carried on past the landing, so any pause from here on is the user's.
+      video.currentTime > skipped.landed + PLAYED_ON_S
+    ) {
+      this.skippedToEnd = null;
       return;
     }
     if (!video.paused || video.seeking) return;
-    this.skippedToEndAt = null;
+    this.skippedToEnd = null;
     try {
       void video.play()?.catch(() => {});
     } catch {
